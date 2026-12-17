@@ -1,0 +1,6 @@
+hop,entity,host,url_pattern,http_status,infrastructure,role,tracking_or_cookie
+RSS (Apple Podcasts),Podroll,rss.pdrl.fm,https://rss.pdrl.fm/f46cf1/feeds.libsyn.com/529502/rss/?redirect=false,302,Cloudflare,Feed discovery & cross-promotion wrapper,Logs feed fetch; redirects to Libsyn RSS
+Audio Hop 0,Podtrac,dts.podtrac.com,https://dts.podtrac.com/redirect.mp3/...,302,Amazon AWS (us-east-1),Third-party download measurement prefix,"Cache-Control: no-cache, no-store"
+Audio Hop 1,Magellan AI,mgln.ai,https://mgln.ai/e/1393/...,302,Cloudflare -> Heroku,Podcast ad attribution & verification,Sets 60-day SameSite=None persistent UUID cookie (arc_id)
+Audio Hop 2,Libsyn (Routing),traffic.libsyn.com,https://traffic.libsyn.com/secure/427f28b2-.../Illumination-Movies...mp3?dest-id=4554632,302,TeraSwitch Networks,Podcast host routing gateway,Sets PHPSESSID; routes to delivery-edge
+Audio Hop 3,Libsyn Delivery Edge (SSAI),delivery-edge.libsyn.com,https://delivery-edge.libsyn.com/shows/529502/items/41068075/...,200,TeraSwitch Networks,Real-time server-side ad stitcher (SSAI),Cache-Control: private; runs S2S auction and splices 16 ad slots

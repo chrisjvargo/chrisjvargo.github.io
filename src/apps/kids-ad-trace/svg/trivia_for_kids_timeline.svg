@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 290" width="1020" height="290" role="img" aria-label="Episode audio timeline comparing clean master against dynamically stitched listener file">
+  <rect x="0" y="0" width="1020" height="290" fill="#ffffff"/>
+
+  <!-- Legend (cleanly left-aligned above bars with generous breathing room) -->
+  <rect x="190" y="14" width="12" height="12" rx="2" fill="#e8e3da" stroke="#cfc9be" stroke-width="1"/>
+  <text x="208" y="24" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12" fill="#5e5952">Episode audio (46:03)</text>
+  <rect x="364" y="14" width="12" height="12" rx="2" fill="#b3242a"/>
+  <text x="382" y="24" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12" font-weight="600" fill="#b3242a">Dynamically stitched ads (+8m 07s across 16 slots)</text>
+
+  <!-- Subtle time axis ticks -->
+  <g stroke="#ece7df" stroke-width="1">
+    <line x1="190" y1="58" x2="190" y2="192"/>
+    <line x1="335" y1="58" x2="335" y2="192"/>
+    <line x1="480" y1="58" x2="480" y2="192"/>
+    <line x1="625" y1="58" x2="625" y2="192"/>
+    <line x1="770" y1="58" x2="770" y2="192"/>
+    <line x1="915" y1="58" x2="915" y2="192"/>
+  </g>
+  <g font-family="ui-monospace, &quot;SF Mono&quot;, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#8a847b" text-anchor="middle">
+    <text x="190" y="51">0:00</text>
+    <text x="335" y="51">10:00</text>
+    <text x="480" y="51">20:00</text>
+    <text x="625" y="51">30:00</text>
+    <text x="770" y="51">40:00</text>
+    <text x="915" y="51">50:00</text>
+  </g>
+
+  <!-- Row 1: Clean Master (46:03 = 2763s -> 667px) -->
+  <text x="16" y="89" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13" font-weight="600" fill="#171715">Clean master</text>
+  <text x="16" y="106" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" fill="#6e6961">46:03 · 66.3 MB · 0 ads</text>
+  <rect x="190" y="72" width="667" height="36" rx="3" fill="#e8e3da" stroke="#cfc9be" stroke-width="1"/>
+  <text x="204" y="94" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12" fill="#5e5952">Original episode uploaded by creator</text>
+  <text x="869" y="94" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" fill="#6e6961">Served to crawlers</text>
+
+  <!-- Row 2: Listener File (54:10 = 3250s -> 785px) -->
+  <text x="16" y="155" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13" font-weight="600" fill="#171715">Listener file</text>
+  <text x="16" y="172" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#b3242a">54:10 · 78.0 MB · +8m 07s</text>
+
+  <!-- Exact proportional stitched segments -->
+  <rect x="190" y="138" width="22" height="36" rx="2" fill="#b3242a"/>
+  <rect x="212" y="138" width="43" height="36" fill="#e8e3da" stroke="#cfc9be" stroke-width="0.75"/>
+  <rect x="255" y="138" width="37" height="36" fill="#b3242a"/>
+  <rect x="292" y="138" width="467" height="36" fill="#e8e3da" stroke="#cfc9be" stroke-width="0.75"/>
+  <rect x="759" y="138" width="37" height="36" fill="#b3242a"/>
+  <rect x="796" y="138" width="156" height="36" fill="#e8e3da" stroke="#cfc9be" stroke-width="0.75"/>
+  <rect x="952" y="138" width="23" height="36" rx="2" fill="#b3242a"/>
+  <rect x="190" y="138" width="785" height="36" rx="3" fill="none" stroke="#171715" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Callout 1: Pre-roll (0:00) -->
+  <line x1="201" y1="178" x2="201" y2="212" stroke="#b3242a" stroke-width="1.25"/>
+  <circle cx="201" cy="178" r="2.5" fill="#b3242a"/>
+  <text x="190" y="228" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12" font-weight="700" fill="#b3242a">0:00 · Pre-roll (3 slots)</text>
+  <text x="190" y="245" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" fill="#171715">WSJ: Chumba Casino (Apr. 30)</text>
+  <text x="190" y="261" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" fill="#6e6961">Dec. 17: Unapproved GLP-1 ad</text>
+
+  <!-- Callout 2: Mid-roll 1 (2:58) -->
+  <polyline points="273,178 273,200 436,200 436,212" fill="none" stroke="#b3242a" stroke-width="1.25"/>
+  <circle cx="273" cy="178" r="2.5" fill="#b3242a"/>
+  <text x="428" y="228" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12" font-weight="700" fill="#b3242a">2:58 · Mid-roll 1 (5 slots)</text>
+  <text x="428" y="245" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" fill="#171715">WSJ: Chumba Casino (Apr. 30)</text>
+  <text x="428" y="261" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" fill="#6e6961">Dec. 17: GLP-1 ad &amp; $200K loan</text>
+
+  <!-- Callout 3: Mid-roll 2 (35:11) -->
+  <line x1="777" y1="178" x2="777" y2="212" stroke="#9c968d" stroke-width="1"/>
+  <circle cx="777" cy="178" r="2.2" fill="#9c968d"/>
+  <text x="777" y="228" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5e5952" text-anchor="middle">35:11 · Mid-roll 2</text>
+  <text x="777" y="244" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#8a847b" text-anchor="middle">5 dynamic ad slots</text>
+
+  <!-- Callout 4: Post-roll (46:03) -->
+  <line x1="963" y1="178" x2="963" y2="212" stroke="#9c968d" stroke-width="1"/>
+  <circle cx="963" cy="178" r="2.2" fill="#9c968d"/>
+  <text x="975" y="228" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5e5952" text-anchor="end">46:03 · Post-roll</text>
+  <text x="975" y="244" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#8a847b" text-anchor="end">3 dynamic ad slots</text>
+</svg>

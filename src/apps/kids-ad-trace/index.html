@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Forensic ad-supply trace showing how gambling and adult ads reach a kids podcast (Trivia for Kids on Libsyn) compared with three wire-verified kids mobile apps.">
+<title>How Adult Ads Reach Kids’ Podcasts — and Apps</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Ad-Supply Trace<span class="dot">&middot;</span>Prepared for The Wall Street Journal<span class="dot">&middot;</span>Dec. 17, 2026</p>
+    <h1>How adult ads reach kids’ podcasts and apps</h1>
+    <p class="standfirst">Tracing one children’s podcast episode (<em>Trivia for Kids</em>, Apr. 30, 2026) alongside three verified kids’ mobile apps shows every company that touches an ad request&mdash;and where the paper trail goes dark.</p>
+    <div class="export-bar">
+      <a class="btn btn-primary" href="data/wsj_kids_ad_trace_pack.zip" download>Download Fact-Check Pack (.zip)</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ACT 1: THE PODCAST TRACE -->
+  <section class="chapter" id="podcast">
+    <p class="chapter-label">Part 1 &middot; The Kids’ Podcast</p>
+    <h2>Sixteen automated ad slots inside one kids’ trivia episode</h2>
+    <p class="lead"><em>Trivia for Kids</em> ranks Top 3 in Apple Podcasts’ <em>Education for Kids</em> (265,000 monthly downloads; 89% parents and children listening together). Its host, Libsyn, explicitly labels the feed <em>Kids &amp; Family &rarr; Education for Kids</em>&mdash;yet dynamically splices roughly eight minutes of ads into a 46-minute episode the moment a listener hits play.</p>
+
+    <!-- Graphic 1A: Episode Splice Timeline -->
+    <figure class="figure-block">
+      <div class="figure-head">
+        <div>
+          <p class="figure-title">Where ads are spliced into the April 30, 2026 episode</p>
+          <p class="figure-sub">Byte-exact diff between the unstitched master (66.3 MB) and a residential Apple Podcasts download (78.0 MB)</p>
+        </div>
+        <div class="figure-actions">
+          <button class="btn btn-quiet" type="button" data-export-svg="svg-timeline" data-filename="trivia_for_kids_timeline.svg">SVG</button>
+          <button class="btn btn-quiet" type="button" data-export-png="svg-timeline" data-filename="trivia_for_kids_timeline.png">PNG</button>
+        </div>
+      </div>
+      <div class="svg-frame" id="mount-timeline"></div>
+      <p class="figure-note">WSJ’s April 30 Chumba Casino sightings at the 0- and 3-minute marks align to the second with Libsyn’s first two dynamic ad markers (<code>0:00</code> and <code>2:58</code>). Automated crawlers (<code>curl</code>, <code>python-requests</code>) receive the clean 66.3 MB master; human podcast apps and browsers receive a freshly stitched file whose size changes on every download.</p>
+    </figure>
+
+    <!-- Live Dec 17 Audio Proof -->
+    <div class="audio-grid">
+      <div class="audio-card" data-audio="audio/orderlymeds_glp1_midroll.mp3">
+        <div class="audio-top">
+          <button class="play-btn" type="button" aria-label="Play OrderlyMeds audio clip">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><polygon points="2,1 12,7 2,13"/></svg>
+          </button>
+          <div class="audio-meta">
+            <p class="audio-title">Live capture (Dec. 17): Unapproved GLP-1 weight-loss drugs</p>
+            <p class="audio-sub">OrderlyMeds.com &middot; Spliced into 0:00 pre-roll, 2:58 mid-roll &amp; post-roll</p>
+          </div>
+        </div>
+        <div class="audio-bar"><div class="audio-fill"></div></div>
+        <p class="audio-quote">&ldquo;Orderly Meds brings order to the chaos of GLP-1s&hellip; Eligibility and prescription required. Compounded medications are not FDA approved.&rdquo;</p>
+        <div class="audio-foot">
+          <span class="audio-time">0:00 / 0:30</span>
+          <a href="audio/orderlymeds_glp1_midroll.mp3" download>Download MP3</a>
+        </div>
+      </div>
+
+      <div class="audio-card" data-audio="audio/ondeck_loan_into_trivia.mp3">
+        <div class="audio-top">
+          <button class="play-btn" type="button" aria-label="Play OnDeck loan audio clip">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><polygon points="2,1 12,7 2,13"/></svg>
+          </button>
+          <div class="audio-meta">
+            <p class="audio-title">Live capture (Dec. 17): $200,000 loan cutting straight into the show</p>
+            <p class="audio-sub">OnDeck.com &middot; 2:58 mid-roll ending right before the trivia rules</p>
+          </div>
+        </div>
+        <div class="audio-bar"><div class="audio-fill"></div></div>
+        <p class="audio-quote">&ldquo;&hellip;funds up to $200,000&hellip; subject to lender approval.&rdquo; &rarr; &ldquo;Here’s how the show works. Trivia for Kids consists of five rounds with seven questions each.&rdquo;</p>
+        <div class="audio-foot">
+          <span class="audio-time">0:00 / 0:43</span>
+          <a href="audio/ondeck_loan_into_trivia.mp3" download>Download MP3</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Graphic 1B: Podcast Ad-Request Chain -->
+    <figure class="figure-block">
+      <div class="figure-head">
+        <div>
+          <p class="figure-title">The podcast ad-request chain&mdash;and where it goes dark</p>
+          <p class="figure-sub">Click any step to inspect what it collects and its public registry record</p>
+        </div>
+        <div class="figure-actions">
+          <button class="btn btn-quiet" type="button" data-export-svg="svg-podcast-chain" data-filename="trivia_for_kids_ad_chain.svg">SVG</button>
+          <button class="btn btn-quiet" type="button" data-export-png="svg-podcast-chain" data-filename="trivia_for_kids_ad_chain.png">PNG</button>
+        </div>
+      </div>
+      <div class="svg-frame" id="mount-podcast-chain"></div>
+      <div class="inspector" id="podcast-inspector">
+        <span><strong>How to read this diagram:</strong> Every step on the left was observed on the wire. The auction inside Libsyn happens server-to-server, so only Libsyn and its exchanges know which buyer placed Chumba Casino on April 30.</span>
+        <span class="meta-tag">Click any box</span>
+      </div>
+    </figure>
+
+    <!-- 3 Crisp Root Causes -->
+    <div class="reasons">
+      <div class="reason">
+        <p class="reason-num">01</p>
+        <h3>Written policy isn’t enforced</h3>
+        <p>Libsyn’s own Automatic Podcast Ads FAQ states that shows aimed at children under 13 do not qualify&mdash;yet <em>Trivia for Kids</em> runs 16 dynamic slots per episode with no automated block.</p>
+      </div>
+      <div class="reason">
+        <p class="reason-num">02</p>
+        <h3>Blocking ads cuts creator pay in half</h3>
+        <p>Libsyn’s FAQ advises that &ldquo;fewer restrictions lead to greater earning potential,&rdquo; warning that stricter category blocks (Group C) pay roughly half as much as Group A, which leaves gambling and alcohol open.</p>
+      </div>
+      <div class="reason">
+        <p class="reason-num">03</p>
+        <h3>Sweepstakes dodge gambling filters</h3>
+        <p>Even when a show blocks &ldquo;gambling,&rdquo; dual-currency sweepstakes casinos like Chumba Casino routinely classify themselves as &ldquo;social gaming&rdquo; in automated ad exchanges.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 2: MOBILE APP CONTRAST -->
+  <section class="chapter" id="apps">
+    <p class="chapter-label calm">Part 2 &middot; The Contrast: Kids’ Mobile Apps</p>
+    <h2>In mobile apps, the black box opens all the way to the buyer and price</h2>
+    <p class="lead">Unlike podcasts, mobile-app ad auctions pass through the phone itself. KidAdLens has verified 563 age-restricted ads inside child-rated games; below are three complete gambling chains&mdash;including two sweepstakes casinos directly comparable to Chumba.</p>
+
+    <div class="case-tabs" role="tablist" aria-label="Verified mobile app gambling chains">
+      <button class="case-tab" role="tab" aria-selected="true" data-case="0">
+        Subway Surfers &rarr; SpinQuest
+        <span class="tab-sub">Everyone 10+ &middot; 18+ Sweepstakes Casino &middot; $1.01 CPM</span>
+      </button>
+      <button class="case-tab" role="tab" aria-selected="false" data-case="1">
+        Block Out! &rarr; Crown Coins Casino
+        <span class="tab-sub">Apple 4+ &middot; 18+ Sweepstakes Casino &middot; $45.70 CPM</span>
+      </button>
+      <button class="case-tab" role="tab" aria-selected="false" data-case="2">
+        ArtWorkout &rarr; Novig
+        <span class="tab-sub">Apple 4+ &middot; 21+ Sportsbook &middot; $19.39 CPM</span>
+      </button>
+    </div>
+
+    <div class="app-layout">
+      <figure class="figure-block" style="margin-bottom:0">
+        <div class="figure-head">
+          <div>
+            <p class="figure-title" id="app-fig-title">Subway Surfers &rarr; SpinQuest (18+ Sweepstakes Casino)</p>
+            <p class="figure-sub" id="app-fig-sub">Every hop captured on the wire &middot; Verified by KidAdLens</p>
+          </div>
+          <div class="figure-actions">
+            <button class="btn btn-quiet" type="button" data-export-svg="svg-app-chain" data-filename="kids_app_ad_chain.svg">SVG</button>
+            <button class="btn btn-quiet" type="button" data-export-png="svg-app-chain" data-filename="kids_app_ad_chain.png">PNG</button>
+          </div>
+        </div>
+        <div class="svg-frame" id="mount-app-chain"></div>
+      </figure>
+
+      <aside class="creative-card">
+        <img id="app-creative-img" src="img/spinquest_subway_surfers.jpg" alt="Captured SpinQuest sweepstakes casino ad inside Subway Surfers">
+        <p class="creative-cap" id="app-creative-cap"><strong>Actual ad captured in Subway Surfers</strong> (Google Play <em>Everyone 10+</em>). Sold for <strong>$1.01 per 1,000 views</strong> via Unity Ads and Kayzen DSP.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ACT 3: SIDE-BY-SIDE COMPARISON -->
+  <section class="chapter" id="compare">
+    <p class="chapter-label calm">Part 3 &middot; Side by Side</p>
+    <h2>Why inappropriate ads are so hard to keep out of both</h2>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Kids’ Podcasts (<em>Trivia for Kids</em>)</th>
+          <th>Kids’ Mobile Apps (KidAdLens)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Child signal sent</td>
+          <td>None on download. Only listener IP and app/browser string are sent; child category lives only in the RSS feed.</td>
+          <td>Stripped or defaulted off. AppLovin MAX v13 removed its child-flag switch; Unity LevelPlay defaulted adult in <em>Subway Surfers</em>.</td>
+        </tr>
+        <tr>
+          <td>Who touches the request</td>
+          <td>Podtrac &rarr; Magellan AI (60-day tracking cookie) &rarr; Libsyn &rarr; server-side exchanges (AdsWizz, Triton, Magnite, Equativ, others).</td>
+          <td>Mediation SDK (AppLovin MAX / Unity LevelPlay) &rarr; Ad exchange &rarr; Optional reseller (e.g., <code>cas.ai</code>) &rarr; U.S. buyer DSP (Moloco, Liftoff, Verve, Kayzen).</td>
+        </tr>
+        <tr>
+          <td>Can outsiders see the buyer?</td>
+          <td>No. Server-side audio stitching hides the winning buyer and price inside Libsyn and its exchanges.</td>
+          <td>Yes, with device traffic inspection&mdash;though 0% of placements disclose the full supply chain to the phone automatically.</td>
+        </tr>
+        <tr>
+          <td>Economic pressure</td>
+          <td>Libsyn warns stricter ad blocks cut podcast payouts roughly in half.</td>
+          <td>AppLovin’s child-flag switch returns 0% ad fill (HTTP 2061), penalizing developers who try to comply.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Quiet Fact-Check & Source Drawer -->
+    <details class="factcheck">
+      <summary>Fact-check records, raw files &amp; questions for comment</summary>
+      <div class="fc-body">
+        <div class="fc-grid">
+          <div>
+            <p style="margin:0 0 8px"><strong>Downloadable source files</strong> (captured Dec. 17, 2026)</p>
+            <ul class="fc-list">
+              <li><span>Complete fact-check bundle (SVGs, CSVs, JSON, audio)</span><a href="data/wsj_kids_ad_trace_pack.zip" download>ZIP</a></li>
+              <li><span>Podcast HTTP redirect chain &amp; cookies</span><span><a href="data/podcast_redirect_chain.csv" download>CSV</a> &middot; <a href="data/podcast_redirect_chain.json" download>JSON</a></span></li>
+              <li><span>Libsyn authorized exchanges (<code>ads.txt</code> &times; <code>sellers.json</code>)</span><span><a href="data/libsyn_authorized_sellers.csv" download>CSV</a> &middot; <a href="data/libsyn_ads_txt.txt" download>ads.txt</a></span></li>
+              <li><span>10 live differential pulls (master vs. stitched)</span><a href="data/podcast_live_pulls.csv" download>CSV</a></li>
+              <li><span><em>Trivia for Kids</em> RSS excerpt (Show #529502, Item #41068075)</span><a href="data/trivia_for_kids_rss_excerpt.xml" download>XML</a></li>
+              <li><span>Verified KidAdLens mobile-app gambling chains</span><span><a href="data/kidadlens_mobile_app_chains.csv" download>CSV</a> &middot; <a href="data/kidadlens_mobile_app_chains.json" download>JSON</a></span></li>
+            </ul>
+          </div>
+          <div>
+            <p style="margin:0 0 8px"><strong>Key questions for company comment</strong></p>
+            <p class="fc-q"><strong>Libsyn:</strong> Your FAQ says shows aimed at children under 13 don’t qualify for Automatic Podcast Ads. Why does Show #529502 (<em>Trivia for Kids</em>, tagged <em>Education for Kids</em>) run 16 dynamic slots, which exchange and buyer won the April 30 Virginia Chumba Casino spots on Item #41068075, and why did compounded GLP-1 drug and $200K loan ads serve there on Dec. 17?</p>
+            <p class="fc-q"><strong>AdsWizz (SiriusXM) &amp; Triton Digital (iHeart):</strong> As Libsyn’s primary authorized exchanges (<code>adswizz.com #410</code>, <code>tritondigital.com #119273</code>), do you check RSS <em>Education for Kids</em> tags or pass COPPA flags to downstream resellers (Magnite, Equativ, SmartyAds)?</p>
+            <p class="fc-q"><strong>Magellan AI:</strong> Why does your redirect prefix (<code>mgln.ai/e/1393</code>) set a 60-day cross-site tracking cookie (<code>arc_id</code>) on downloads of a Top-3 children’s educational podcast?</p>
+            <p class="fc-q"><strong>VGW (Chumba Casino):</strong> Which ad buyer placed your April 2026 podcast campaign, and did VGW exclude <em>Kids &amp; Family</em> shows or classify Chumba as &ldquo;social gaming&rdquo; rather than gambling?</p>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+</main>
+
+<footer class="wrap colophon">
+  <span>Chris J. Vargo &middot; University of Colorado Boulder &middot; <a href="https://chrisjvargo.com/kidadlens/">KidAdLens</a></span>
+  <span>All podcast headers, audio captures, and mobile-app chains verified Dec. 17, 2026.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

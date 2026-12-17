@@ -1,0 +1,52 @@
+[
+  {
+    "hop": "RSS (Apple Podcasts)",
+    "entity": "Podroll",
+    "host": "rss.pdrl.fm",
+    "url_pattern": "https://rss.pdrl.fm/f46cf1/feeds.libsyn.com/529502/rss/?redirect=false",
+    "http_status": 302,
+    "infrastructure": "Cloudflare",
+    "role": "Feed discovery & cross-promotion wrapper",
+    "tracking_or_cookie": "Logs feed fetch; redirects to Libsyn RSS"
+  },
+  {
+    "hop": "Audio Hop 0",
+    "entity": "Podtrac",
+    "host": "dts.podtrac.com",
+    "url_pattern": "https://dts.podtrac.com/redirect.mp3/...",
+    "http_status": 302,
+    "infrastructure": "Amazon AWS (us-east-1)",
+    "role": "Third-party download measurement prefix",
+    "tracking_or_cookie": "Cache-Control: no-cache, no-store"
+  },
+  {
+    "hop": "Audio Hop 1",
+    "entity": "Magellan AI",
+    "host": "mgln.ai",
+    "url_pattern": "https://mgln.ai/e/1393/...",
+    "http_status": 302,
+    "infrastructure": "Cloudflare -> Heroku",
+    "role": "Podcast ad attribution & verification",
+    "tracking_or_cookie": "Sets 60-day SameSite=None persistent UUID cookie (arc_id)"
+  },
+  {
+    "hop": "Audio Hop 2",
+    "entity": "Libsyn (Routing)",
+    "host": "traffic.libsyn.com",
+    "url_pattern": "https://traffic.libsyn.com/secure/427f28b2-.../Illumination-Movies...mp3?dest-id=4554632",
+    "http_status": 302,
+    "infrastructure": "TeraSwitch Networks",
+    "role": "Podcast host routing gateway",
+    "tracking_or_cookie": "Sets PHPSESSID; routes to delivery-edge"
+  },
+  {
+    "hop": "Audio Hop 3",
+    "entity": "Libsyn Delivery Edge (SSAI)",
+    "host": "delivery-edge.libsyn.com",
+    "url_pattern": "https://delivery-edge.libsyn.com/shows/529502/items/41068075/...",
+    "http_status": 200,
+    "infrastructure": "TeraSwitch Networks",
+    "role": "Real-time server-side ad stitcher (SSAI)",
+    "tracking_or_cookie": "Cache-Control: private; runs S2S auction and splices 16 ad slots"
+  }
+]

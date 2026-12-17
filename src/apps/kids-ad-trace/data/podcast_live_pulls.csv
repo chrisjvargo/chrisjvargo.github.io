@@ -1,0 +1,11 @@
+capture_utc,origin,user_agent,method,bytes,added_bytes,added_ad_seconds,status,ads_observed
+2026-12-17T22:05Z,CU Boulder Server,python-requests/2.32.3,GET,66305257,0,0.0,Clean unstitched master (bot-filtered),None
+2026-12-17T22:06Z,Boulder Residential,curl/8.7.1,HEAD,66305257,0,0.0,Clean unstitched master (bot-filtered),None
+2026-12-17T22:05Z,Boulder Residential,Chrome/131 (macOS),GET,76875538,10570281,440.4,Dynamically stitched,Angry Birds 3; OrderlyMeds (compounded GLP-1); Big R Stores
+2026-12-17T22:06Z,Boulder Residential,Safari/18 (macOS),HEAD,77595845,11290588,470.4,Dynamically stitched,HEAD probe only
+2026-12-17T22:05Z,CU Boulder Server,Apple Podcasts (iOS),GET,77712362,11407105,475.3,Dynamically stitched,Angry Birds 3; local CO Big R Stores repeated
+2026-12-17T22:06Z,Boulder Residential,Spotify (iOS),HEAD,77869680,11564423,481.9,Dynamically stitched,HEAD probe only
+2026-12-17T22:06Z,Boulder Residential,Pocket Casts,HEAD,77933627,11628370,484.5,Dynamically stitched,HEAD probe only
+2026-12-17T22:06Z,Boulder Residential,Overcast (iOS),HEAD,77968108,11662851,486.0,Dynamically stitched,HEAD probe only
+2026-12-17T22:05Z,Boulder Residential,Apple Podcasts (iOS),GET,77996322,11691065,487.1,Dynamically stitched,Angry Birds 3; OrderlyMeds (compounded GLP-1); OnDeck ($200K loan); Daytona Beach; Big R Stores
+2026-12-17T22:05Z,CU Boulder Server,Chrome/131 (Linux),GET,78090987,11785730,491.1,Dynamically stitched,Angry Birds 3; local CO Big R Stores repeated across 4 breaks

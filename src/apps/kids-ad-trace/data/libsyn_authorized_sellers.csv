@@ -1,0 +1,15 @@
+tier,exchange_domain,company,seller_id,relationship,sellers_json_verified,legal_name,notes
+Primary Direct SSP,adswizz.com,AdsWizz (SiriusXM Media),410,DIRECT & RESELLER,True,libsyn,Primary programmatic audio SSP & DAI partner
+Primary Direct SSP,tritondigital.com,Triton Digital (iHeartMedia),119273,DIRECT,True,Liberated Syndication Inc,Primary audio SSP
+Primary Direct SSP,soundstack.com,SoundStack,stack-171,sellers.json BOTH,True,Libsyn,Verified in soundstack.com/sellers.json
+Primary Direct SSP,spotify.com,Spotify Audience Network,eca2bba6-5eac-11e8-b750-a344e2023286,sellers.json PUBLISHER,True,Libsyn,Verified in spotify.com/sellers.json
+Downstream Reseller,rubiconproject.com,Magnite,9755,RESELLER (via Triton),True,Enticent LLC (tritondigital.com),Multi-hop exchange reselling via Triton
+Downstream Reseller,smartadserver.com,Equativ (Smart AdServer),4831,RESELLER (via Triton),True,Triton Digital,Multi-hop exchange reselling via Triton
+Downstream Reseller,smartyads.com,SmartyAds,100152,RESELLER (via Triton),True,triton (tritondigital.com),Multi-hop exchange reselling via Triton
+Downstream Reseller,adswizz.com,AdsWizz (via Triton),119273,RESELLER (via Triton),False,Declared in libsyn.com/ads.txt #triton,SSP-to-SSP daisy chain
+Downstream Reseller,video.unrulymedia.com,Nexxen (Unruly),819070080,RESELLER (via Tredio),True,Tredio Tech dba Coresibo LTD,Reselling via Tredio
+Downstream Reseller,adswizz.com,Audion,330,RESELLER,True,Audion (audion.fm),Authorized reseller on AdsWizz
+Downstream Reseller,adswizz.com,NextBroadcastMedia,430,RESELLER,True,nextbm (nextaud.io),Authorized reseller on AdsWizz
+Downstream Reseller,adswizz.com,Entravision,347,RESELLER,True,entravision (entravision.com),Also listed via omniaconnect.ai #15531 DIRECT
+Downstream Reseller,adswizz.com,StreamGuys,11,RESELLER,False,Declared in libsyn.com/ads.txt #Streamguys,Authorized reseller on AdsWizz
+Downstream Reseller,tredio.io,Tredio,357a6fdf7642bf815a88822c447d9dc437124,DIRECT,False,Declared in libsyn.com/ads.txt #tredio,Direct connector paired with Nexxen/Unruly

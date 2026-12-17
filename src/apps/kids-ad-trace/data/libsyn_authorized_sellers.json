@@ -1,0 +1,142 @@
+[
+  {
+    "tier": "Primary Direct SSP",
+    "exchange_domain": "adswizz.com",
+    "company": "AdsWizz (SiriusXM Media)",
+    "seller_id": "410",
+    "relationship": "DIRECT & RESELLER",
+    "sellers_json_verified": true,
+    "legal_name": "libsyn",
+    "notes": "Primary programmatic audio SSP & DAI partner"
+  },
+  {
+    "tier": "Primary Direct SSP",
+    "exchange_domain": "tritondigital.com",
+    "company": "Triton Digital (iHeartMedia)",
+    "seller_id": "119273",
+    "relationship": "DIRECT",
+    "sellers_json_verified": true,
+    "legal_name": "Liberated Syndication Inc",
+    "notes": "Primary audio SSP"
+  },
+  {
+    "tier": "Primary Direct SSP",
+    "exchange_domain": "soundstack.com",
+    "company": "SoundStack",
+    "seller_id": "stack-171",
+    "relationship": "sellers.json BOTH",
+    "sellers_json_verified": true,
+    "legal_name": "Libsyn",
+    "notes": "Verified in soundstack.com/sellers.json"
+  },
+  {
+    "tier": "Primary Direct SSP",
+    "exchange_domain": "spotify.com",
+    "company": "Spotify Audience Network",
+    "seller_id": "eca2bba6-5eac-11e8-b750-a344e2023286",
+    "relationship": "sellers.json PUBLISHER",
+    "sellers_json_verified": true,
+    "legal_name": "Libsyn",
+    "notes": "Verified in spotify.com/sellers.json"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "rubiconproject.com",
+    "company": "Magnite",
+    "seller_id": "9755",
+    "relationship": "RESELLER (via Triton)",
+    "sellers_json_verified": true,
+    "legal_name": "Enticent LLC (tritondigital.com)",
+    "notes": "Multi-hop exchange reselling via Triton"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "smartadserver.com",
+    "company": "Equativ (Smart AdServer)",
+    "seller_id": "4831",
+    "relationship": "RESELLER (via Triton)",
+    "sellers_json_verified": true,
+    "legal_name": "Triton Digital",
+    "notes": "Multi-hop exchange reselling via Triton"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "smartyads.com",
+    "company": "SmartyAds",
+    "seller_id": "100152",
+    "relationship": "RESELLER (via Triton)",
+    "sellers_json_verified": true,
+    "legal_name": "triton (tritondigital.com)",
+    "notes": "Multi-hop exchange reselling via Triton"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "adswizz.com",
+    "company": "AdsWizz (via Triton)",
+    "seller_id": "119273",
+    "relationship": "RESELLER (via Triton)",
+    "sellers_json_verified": false,
+    "legal_name": "Declared in libsyn.com/ads.txt #triton",
+    "notes": "SSP-to-SSP daisy chain"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "video.unrulymedia.com",
+    "company": "Nexxen (Unruly)",
+    "seller_id": "819070080",
+    "relationship": "RESELLER (via Tredio)",
+    "sellers_json_verified": true,
+    "legal_name": "Tredio Tech dba Coresibo LTD",
+    "notes": "Reselling via Tredio"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "adswizz.com",
+    "company": "Audion",
+    "seller_id": "330",
+    "relationship": "RESELLER",
+    "sellers_json_verified": true,
+    "legal_name": "Audion (audion.fm)",
+    "notes": "Authorized reseller on AdsWizz"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "adswizz.com",
+    "company": "NextBroadcastMedia",
+    "seller_id": "430",
+    "relationship": "RESELLER",
+    "sellers_json_verified": true,
+    "legal_name": "nextbm (nextaud.io)",
+    "notes": "Authorized reseller on AdsWizz"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "adswizz.com",
+    "company": "Entravision",
+    "seller_id": "347",
+    "relationship": "RESELLER",
+    "sellers_json_verified": true,
+    "legal_name": "entravision (entravision.com)",
+    "notes": "Also listed via omniaconnect.ai #15531 DIRECT"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "adswizz.com",
+    "company": "StreamGuys",
+    "seller_id": "11",
+    "relationship": "RESELLER",
+    "sellers_json_verified": false,
+    "legal_name": "Declared in libsyn.com/ads.txt #Streamguys",
+    "notes": "Authorized reseller on AdsWizz"
+  },
+  {
+    "tier": "Downstream Reseller",
+    "exchange_domain": "tredio.io",
+    "company": "Tredio",
+    "seller_id": "357a6fdf7642bf815a88822c447d9dc437124",
+    "relationship": "DIRECT",
+    "sellers_json_verified": false,
+    "legal_name": "Declared in libsyn.com/ads.txt #tredio",
+    "notes": "Direct connector paired with Nexxen/Unruly"
+  }
+]
