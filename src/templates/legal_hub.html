@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% set page_title = "Forensic Research, Public Testimony & Expert Witness Qualifications" %}
+{% block head_extra %}
+<meta name="author" content="Christopher J. Vargo, Ph.D.">
+<meta property="article:modified_time" content="{{ build_iso }}">
+<script type="application/ld+json">
+{{ legal_hub_jsonld | safe }}
+</script>
+{% endblock %}
+{% block content %}
+<section class="profile-intro">
+  <p class="eyebrow">University of Colorado Boulder · Independent Empirical Forensics</p>
+  <h2>Forensic Research, Public Testimony &amp; Expert Witness Qualifications</h2>
+  <p>
+    Dr. Christopher J. Vargo is an Associate Professor of Advertising (CMCI), Associate Professor of Information Management and Analytics (Courtesy, Leeds School of Business), and Graduate Faculty Member in the M.S. in Data Science program at the University of Colorado Boulder. His empirical research audits programmatic ad exchanges, mobile app ad SDKs, AI-assisted marketing funnels, platform user logs, content-moderation algorithms, and wagering advertising.
+  </p>
+  <p>
+    <em>Scope boundary:</em> Technical evaluations and testimony are limited strictly to empirical, computational, statistical, and documentary analysis grounded in reproducible data and peer-reviewed methodology. Dr. Vargo does not offer legal conclusions or opine on legal liability, state of mind, or witness credibility.
+  </p>
+</section>
+
+<section>
+  <h3>Public Federal Court Testimony, Reports &amp; Legislative Record</h3>
+  {% for item in public_matters %}
+  <article style="margin-bottom: 1rem;">
+    <h4 style="margin-bottom: 0.15rem;">{{ item.caption }}</h4>
+    <p style="margin: 0 0 0.25rem; font-size: 0.92rem; color: #444;">
+      <strong>{{ item.role }}</strong> · {{ item.forum }}
+    </p>
+    <p style="margin: 0;">{{ item.summary }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<section>
+  <h3>Core Empirical &amp; Forensic Subject Areas</h3>
+  <ul>
+    {% for area in practice_areas %}
+    <li style="margin-bottom: 0.55rem;">
+      <strong>{{ area.title }}:</strong> {{ area.detail }}
+      <a href="{{ area.brief_url }}">Read methodology brief &rarr;</a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h3>Public Methodology Briefs</h3>
+  <p>Short, independent academic summaries describing how observable device telemetry, auction records, clickstreams, and server logs are measured in peer-reviewed research.</p>
+  <ul>
+    {% for b in briefs %}
+    <li style="margin-bottom: 0.55rem;">
+      <a href="{{ b.path }}"><strong>{{ b.title }}</strong></a>: {{ b.summary }}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h3>Independent Research Observatories &amp; Published Record</h3>
+  <ul>
+    <li><a href="/kidadlens/"><strong>KidAdLens</strong></a>: Isolated university test-phone lab auditing 591 child-accessible iOS and Android apps (from 1,000 sampled apps), 2.38M mobile ad impressions, and 567 verified restricted-ad captures.</li>
+    <li><strong>Deep Frontier</strong>: Programmatic and privacy measurement lakehouse tracking 5.91M+ OpenRTB/SDK transactions across 76,692 scans in 46 countries, including Global Privacy Control (GPC) opt-out compliance audits.</li>
+    <li><a href="/gambling-advertising/"><strong>Gambling Advertising Observatory</strong></a>: Multi-level analysis of $2.06B+ in wagering ad spend across 41 U.S. states paired with passive mobile exposure logs (419 users, 6,002 exposures).</li>
+    <li><a href="/publications/"><strong>Published Scholarship</strong></a>: 56 peer-reviewed works (4,691+ Google Scholar citations, h-index 26), including the open-access monograph <em>The Computational Content Analyst</em> (Routledge, 2024).</li>
+  </ul>
+</section>
+
+<section>
+  <h3>Frequently Asked Questions (Qualifications &amp; Vetting)</h3>
+  {% for faq in faqs %}
+  <details style="margin-bottom: 0.6rem;" open>
+    <summary><strong>{{ faq.q }}</strong></summary>
+    <p style="margin-top: 0.35rem;">{{ faq.a }}</p>
+  </details>
+  {% endfor %}
+</section>
+
+<section>
+  <h3>Media, Policy &amp; Litigation Inquiries</h3>
+  <p>
+    For conflict checks, public methodology questions, or a complete Rule 26 curriculum vitae, contact
+    <a href="mailto:christopher.vargo@colorado.edu">christopher.vargo@colorado.edu</a>.
+    Full academic record: <a href="/cv/">Curriculum Vitae (HTML &amp; PDF)</a> ·
+    <a href="/publications/">Peer-Reviewed Publications</a> ·
+    <a href="https://orcid.org/0000-0003-1733-2506" target="_blank" rel="noopener noreferrer">ORCID</a>.
+  </p>
+</section>
+{% endblock %}

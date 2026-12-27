@@ -95,6 +95,9 @@ def validate_home_page(dist: Path) -> list[str]:
         'href="/service/"',
         "/coursera-digital-advertising.md",
         "/coursera-text-marketing-analytics.md",
+        "/expert-witness/",
+        "/expert-witness.md",
+        "/briefs/",
         "modern-regression-analysis-in-r",
     ]
     for phrase in forbidden:
@@ -165,6 +168,49 @@ def validate_robots_txt(dist: Path) -> list[str]:
     ]:
         if not (dist / rel).exists():
             errors.append(f"ai-discovery: missing {rel}")
+    return errors
+
+
+def validate_legal_shadow_hub(dist: Path, site_url: str) -> list[str]:
+    """Verify smart-shadow /expert-witness/ & /briefs/ pages: zero homepage leak, zero embargo leak, full AEO/SEO."""
+    from legal_hub import FORBIDDEN_EMBARGO_TERMS, LEGAL_HUB_MD_PATH, LEGAL_HUB_PATH, METHODOLOGY_BRIEFS
+
+    errors: list[str] = []
+    base = site_url.rstrip("/")
+    cv_html = (dist / "cv" / "index.html").read_text(encoding="utf-8", errors="ignore")
+    if 'href="/expert-witness/"' not in cv_html:
+        errors.append("legal_hub: missing quiet contextual link to /expert-witness/ on /cv/")
+
+    sitemap_txt = (dist / "sitemap.xml").read_text(encoding="utf-8", errors="ignore")
+    llms_txt = (dist / "llms.txt").read_text(encoding="utf-8", errors="ignore")
+
+    check_files: list[tuple[str, Path, bool]] = [
+        (LEGAL_HUB_PATH, dist / "expert-witness" / "index.html", True),
+        (LEGAL_HUB_MD_PATH, dist / "expert-witness.md", False),
+    ]
+    for b in METHODOLOGY_BRIEFS:
+        check_files.append((b["path"], dist / "briefs" / b["slug"] / "index.html", True))
+        check_files.append((b["md_path"], dist / "briefs" / f"{b['slug']}.md", False))
+
+    for rel_url, path, is_html in check_files:
+        if not path.exists():
+            errors.append(f"legal_hub: missing {path}")
+            continue
+        txt = path.read_text(encoding="utf-8", errors="ignore")
+        low = txt.lower()
+        for bad in FORBIDDEN_EMBARGO_TERMS:
+            if bad in low:
+                errors.append(f"legal_hub: forbidden/embargoed term {bad!r} found in {rel_url}")
+        abs_u = f"{base}{rel_url}"
+        if abs_u not in sitemap_txt:
+            errors.append(f"legal_hub: missing {abs_u} in sitemap.xml")
+        if abs_u not in llms_txt:
+            errors.append(f"legal_hub: missing {abs_u} in llms.txt")
+        if is_html:
+            if f'href="{abs_u}"' not in txt:
+                errors.append(f"legal_hub: missing canonical link {abs_u} in {rel_url}")
+            if "application/ld+json" not in txt:
+                errors.append(f"legal_hub: missing JSON-LD in {rel_url}")
     return errors
 
 
@@ -360,6 +406,7 @@ def main() -> None:
     all_errors.extend(validate_teaching_page(dist))
     all_errors.extend(validate_robots_txt(dist))
     all_errors.extend(validate_cv_page(dist))
+    all_errors.extend(validate_legal_shadow_hub(dist, site_url))
     all_errors.extend(validate_kidadlens_pages(dist, site_url))
     for record in records:
         all_errors.extend(validate_record(dist, record, site_url))

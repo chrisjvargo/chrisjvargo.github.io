@@ -22,6 +22,18 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from merge_preprints import attach_preprints, normalize_doi  # noqa: E402
 from parse_cv import clean_latex_text, parse_cv  # noqa: E402
+from legal_hub import (  # noqa: E402
+    LEGAL_HUB_FAQS,
+    LEGAL_HUB_MD_PATH,
+    LEGAL_HUB_PATH,
+    METHODOLOGY_BRIEFS,
+    PRACTICE_AREAS,
+    PUBLIC_TESTIMONY_AND_MATTERS,
+    build_brief_jsonld,
+    build_brief_markdown,
+    build_legal_hub_jsonld,
+    build_legal_hub_markdown,
+)
 
 AUTHOR_RE = re.compile(r"([A-Z][A-Za-z'’`.-]+),\s*((?:[A-Z]\.\s*){1,5})")
 
@@ -1343,6 +1355,15 @@ def build_llms_txt(site_url: str, optional_nav: list[dict[str, str]]) -> str:
         f"- [KidAdLens — Children's Mobile Ad Safety & COPPA Transparency]({site_url.rstrip('/')}/kidadlens/)",
         f"- [KidAdLens Full GEO Index (llms.txt)]({site_url.rstrip('/')}/kidadlens/llms.txt)",
         f"- [KidAdLens API & Research Data Requests]({site_url.rstrip('/')}/kidadlens/api.html)",
+        f"- [Gambling Advertising Observatory]({site_url.rstrip('/')}/gambling-advertising/)",
+        "",
+        "## Forensic Research, Public Testimony & Methodology Briefs",
+        f"- [Forensic Research, Public Testimony & Expert Witness Qualifications]({site_url.rstrip('/')}{LEGAL_HUB_PATH})",
+        f"- [Forensic Research & Expert Witness Qualifications (Clean Markdown Brief)]({site_url.rstrip('/')}{LEGAL_HUB_MD_PATH})",
+        *[
+            f"- [{b['title']}]({site_url.rstrip('/')}{b['path']}) ([Markdown]({site_url.rstrip('/')}{b['md_path']}))"
+            for b in METHODOLOGY_BRIEFS
+        ],
         "",
         "## Coursera Specializations & Open Labs (2027)",
         "### Digital Advertising: Strategy, Media Planning & Analytics (Non-Credit, 2027 Rebuild)",
@@ -1830,6 +1851,48 @@ def build_site(
         )
         write_text(out_dir / page_cfg["out_name"], rendered_page)
 
+    # Smart-shadow Forensic Research & Public Methodology Briefs (zero homepage/top-nav footprint;
+    # indexed via /cv/ contextual bridge, sitemap.xml, llms.txt, and linked Schema.org Person @id).
+    build_date_label = build_now.strftime("%B %d, %Y")
+    legal_hub_html = env.get_template("legal_hub.html").render(
+        **common_ctx,
+        canonical_url=abs_url(site_url, LEGAL_HUB_PATH),
+        page_description=(
+            "Public federal testimony, Rule 702 methodology, independent empirical observatories "
+            "(KidAdLens, Deep Frontier, Gambling Advertising Observatory), and academic credentials "
+            "for Dr. Christopher J. Vargo, University of Colorado Boulder."
+        ),
+        legal_hub_jsonld=build_legal_hub_jsonld(site_url, build_iso),
+        public_matters=PUBLIC_TESTIMONY_AND_MATTERS,
+        practice_areas=PRACTICE_AREAS,
+        briefs=METHODOLOGY_BRIEFS,
+        faqs=LEGAL_HUB_FAQS,
+        social_title="Forensic Research, Public Testimony & Expert Witness Qualifications | Chris J. Vargo",
+        social_description="Public testimony record, empirical research labs, and methodology briefs for Dr. Chris J. Vargo (CU Boulder).",
+        social_image=abs_url(site_url, DEFAULT_OG_IMAGE),
+        social_url=abs_url(site_url, LEGAL_HUB_PATH),
+        og_type="profile",
+    )
+    write_text(out_dir / "expert-witness" / "index.html", legal_hub_html)
+    write_text(out_dir / "expert-witness.md", build_legal_hub_markdown(site_url, build_date_label))
+
+    brief_template = env.get_template("brief.html")
+    for b in METHODOLOGY_BRIEFS:
+        b_html = brief_template.render(
+            **common_ctx,
+            canonical_url=abs_url(site_url, b["path"]),
+            page_description=b["meta_description"],
+            brief=b,
+            brief_jsonld=build_brief_jsonld(site_url, b, build_iso),
+            social_title=f"{b['short_title']} | Chris J. Vargo",
+            social_description=b["meta_description"],
+            social_image=abs_url(site_url, DEFAULT_OG_IMAGE),
+            social_url=abs_url(site_url, b["path"]),
+            og_type="article",
+        )
+        write_text(out_dir / "briefs" / b["slug"] / "index.html", b_html)
+        write_text(out_dir / "briefs" / f"{b['slug']}.md", build_brief_markdown(site_url, b, build_date_label))
+
     # Build reports
     selected_publication_records = [p for p in publications if p.get("detail_url") in selected_publication_urls]
     required_publication_metadata_gaps = [
@@ -1942,6 +2005,13 @@ def build_site(
         if brief_src.exists():
             shutil.copy2(brief_src, out_dir / md_brief)
             brief_chunks.extend(["", "---", "", brief_src.read_text(encoding="utf-8").strip()])
+    expert_md_path = out_dir / "expert-witness.md"
+    if expert_md_path.exists():
+        brief_chunks.extend(["", "---", "", expert_md_path.read_text(encoding="utf-8").strip()])
+    for b in METHODOLOGY_BRIEFS:
+        b_md = out_dir / "briefs" / f"{b['slug']}.md"
+        if b_md.exists():
+            brief_chunks.extend(["", "---", "", b_md.read_text(encoding="utf-8").strip()])
     write_text(out_dir / "llms-full.txt", "\n".join(brief_chunks).strip() + "\n")
 
     write_text(
@@ -2049,6 +2119,19 @@ def build_site(
                         "type": "Open-Access Excel Workbooks (CC BY 4.0)",
                         "url": "https://github.com/chrisjvargo/digital-advertising-2027-templates",
                     },
+                    {
+                        "name": "Forensic Research, Public Testimony & Expert Witness Qualifications",
+                        "type": "Independent Academic Forensics & Rule 702 Testimony Record",
+                        "url": f"{site_url.rstrip('/')}{LEGAL_HUB_PATH}",
+                    },
+                    *[
+                        {
+                            "name": b["title"],
+                            "type": "Public Methodology Brief",
+                            "url": f"{site_url.rstrip('/')}{b['path']}",
+                        }
+                        for b in METHODOLOGY_BRIEFS
+                    ],
                 ],
             },
             indent=2,
@@ -2077,6 +2160,16 @@ def build_site(
         ("/feed.xml", out_dir / "feed.xml"),
         ("/llms.txt", out_dir / "llms.txt"),
         ("/llms-full.txt", out_dir / "llms-full.txt"),
+        (LEGAL_HUB_PATH, out_dir / "expert-witness" / "index.html"),
+        (LEGAL_HUB_MD_PATH, out_dir / "expert-witness.md"),
+        *[
+            entry
+            for b in METHODOLOGY_BRIEFS
+            for entry in (
+                (b["path"], out_dir / "briefs" / b["slug"] / "index.html"),
+                (b["md_path"], out_dir / "briefs" / f"{b['slug']}.md"),
+            )
+        ],
         ("/coursera-digital-advertising.md", out_dir / "coursera-digital-advertising.md"),
         ("/coursera-text-marketing-analytics.md", out_dir / "coursera-text-marketing-analytics.md"),
         ("/publications.bib", out_dir / "publications.bib"),

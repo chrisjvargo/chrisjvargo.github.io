@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% set page_title = brief.short_title %}
+{% block head_extra %}
+<meta name="author" content="Christopher J. Vargo, Ph.D.">
+<meta property="article:modified_time" content="{{ build_iso }}">
+<script type="application/ld+json">
+{{ brief_jsonld | safe }}
+</script>
+{% endblock %}
+{% block content %}
+<article>
+  <section class="profile-intro">
+    <p class="eyebrow">{{ brief.eyebrow }}</p>
+    <h2>{{ brief.title }}</h2>
+    <p>{{ brief.summary }}</p>
+  </section>
+
+  {% for sec in brief.sections %}
+  <section>
+    <h3>{{ sec.heading }}</h3>
+    {% for para in sec.paragraphs %}
+    <p>{{ para }}</p>
+    {% endfor %}
+  </section>
+  {% endfor %}
+
+  <section>
+    <h3>Primary Public Research &amp; Data Portals</h3>
+    <ul>
+      {% for lnk in brief.related_links %}
+      <li><a href="{{ lnk.url }}">{{ lnk.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <p style="font-size: 0.92rem; color: #444; border-top: 1px solid #ccc; padding-top: 0.7rem;">
+      Independent academic methodology brief authored by Christopher J. Vargo, Ph.D., University of Colorado Boulder.
+      For media, policy, or litigation inquiries:
+      <a href="mailto:christopher.vargo@colorado.edu">christopher.vargo@colorado.edu</a> ·
+      <a href="/expert-witness/">Forensic research &amp; testimony record</a> ·
+      <a href="/cv/">Curriculum Vitae</a>.
+    </p>
+  </section>
+</article>
+{% endblock %}
