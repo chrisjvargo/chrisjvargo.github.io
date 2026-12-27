@@ -1321,6 +1321,17 @@ def build_llms_txt(site_url: str, optional_nav: list[dict[str, str]]) -> str:
         f"- [KidAdLens Full GEO Index (llms.txt)]({site_url.rstrip('/')}/kidadlens/llms.txt)",
         f"- [KidAdLens API & Research Data Requests]({site_url.rstrip('/')}/kidadlens/api.html)",
         "",
+        "## Coursera Specializations & Open Labs (2027)",
+        f"- [Digital Advertising: Strategy, Media Planning & Analytics (Clean Markdown Brief)]({site_url.rstrip('/')}/coursera-digital-advertising.md)",
+        "- [CU Boulder Digital Advertising Specialization on Coursera](https://www.coursera.org/specializations/digital-advertising-strategy)",
+        "- [Course 1: Introduction to Digital Advertising](https://www.coursera.org/learn/introduction-to-digital-advertising)",
+        "- [Course 2: Search and Display Advertising (includes GEO Brand Audit)](https://www.coursera.org/learn/search-and-display-advertising)",
+        "- [Course 3: Social Media Advertising (includes TikTok & Meta Pixel)](https://www.coursera.org/learn/social-media-advertising)",
+        "- [Course 4: Programmatic Advertising (CTV, DOOH, IAB 3.1, MMM Capstone)](https://www.coursera.org/learn/programmatic-advertising)",
+        f"- [TikTok Ads Studio — Free Interactive Ad-Pricing Lab]({site_url.rstrip('/')}/tiktok-ads-studio/)",
+        f"- [Brandzooka CTV Screening Room — Free Interactive CTV Lab]({site_url.rstrip('/')}/brandzooka-ctv-lab/)",
+        "- [Open-Access 2027 GEO, IAB 3.1 & Media Planning Excel Templates (GitHub)](https://github.com/chrisjvargo/digital-advertising-2027-templates)",
+        "",
     ]
 
     if optional_nav:
@@ -1869,9 +1880,12 @@ def build_site(
     elif cname_path.exists():
         cname_path.unlink()
 
-    # Feed and llms.txt
+    # Feed, llms.txt, and Coursera clean Markdown brief
     write_text(out_dir / "feed.xml", build_feed_xml(site_url, publications, build_now))
     write_text(out_dir / "llms.txt", build_llms_txt(site_url, optional_nav))
+    coursera_brief_src = static_dir / "coursera-digital-advertising.md"
+    if coursera_brief_src.exists():
+        shutil.copy2(coursera_brief_src, out_dir / "coursera-digital-advertising.md")
 
     # Sitemap with lastmod and PDF/citation resources.
     entries: list[tuple[str, Path]] = []
@@ -1885,6 +1899,7 @@ def build_site(
         ("/tos", out_dir / "tos.html"),
         ("/feed.xml", out_dir / "feed.xml"),
         ("/llms.txt", out_dir / "llms.txt"),
+        ("/coursera-digital-advertising.md", out_dir / "coursera-digital-advertising.md"),
         ("/publications.bib", out_dir / "publications.bib"),
         ("/publications.ris", out_dir / "publications.ris"),
         ("/publications.json", out_dir / "publications.json"),

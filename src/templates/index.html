@@ -1,5 +1,62 @@
 {% extends "base.html" %}
 {% set page_title = "Home" %}
+{% block head_extra %}
+<meta name="author" content="Chris J. Vargo">
+<meta property="article:modified_time" content="{{ build_timestamp }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://chrisjvargo.com/#website",
+      "url": "https://chrisjvargo.com/",
+      "name": "Chris J. Vargo — Academic Profile & Digital Advertising Labs",
+      "dateModified": "{{ build_timestamp }}"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://chrisjvargo.com/#person",
+      "name": "Chris J. Vargo",
+      "honorificPrefix": "Dr.",
+      "jobTitle": [
+        "Associate Professor of Advertising (CMDI)",
+        "Associate Professor of Information Management and Analytics (Courtesy), Leeds School of Business"
+      ],
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Colorado Boulder",
+        "url": "https://www.colorado.edu/"
+      },
+      "url": "https://chrisjvargo.com/",
+      "sameAs": [
+        "https://www.coursera.org/instructor/chris-vargo",
+        "https://orcid.org/0000-0003-1733-2506",
+        "https://github.com/chrisjvargo"
+      ]
+    },
+    {
+      "@type": "Course",
+      "name": "Digital Advertising: Strategy, Media Planning & Analytics Specialization",
+      "description": "Four-course University of Colorado Boulder Coursera Specialization (2027 refresh) covering media planning math, paid search, Generative Engine Optimization (GEO), TikTok and Meta paid social, programmatic advertising, Connected TV (CTV), DOOH, IAB 3.1 contextual targeting, incrementality testing, and MMM.",
+      "url": "https://www.coursera.org/specializations/digital-advertising-strategy",
+      "provider": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Colorado Boulder",
+        "sameAs": "https://www.colorado.edu/"
+      },
+      "instructor": { "@id": "https://chrisjvargo.com/#person" },
+      "hasPart": [
+        { "@type": "Course", "name": "Introduction to Digital Advertising", "url": "https://www.coursera.org/learn/introduction-to-digital-advertising" },
+        { "@type": "Course", "name": "Search and Display Advertising", "url": "https://www.coursera.org/learn/search-and-display-advertising" },
+        { "@type": "Course", "name": "Social Media Advertising", "url": "https://www.coursera.org/learn/social-media-advertising" },
+        { "@type": "Course", "name": "Programmatic Advertising", "url": "https://www.coursera.org/learn/programmatic-advertising" }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
 {% block content %}
 <section class="profile-intro">
   <h2>Profile</h2>
@@ -86,6 +143,16 @@
       </article>
     {% endfor %}
   </div>
+</section>
+
+<section>
+  <h2>Online Courses &amp; Open Labs</h2>
+  <p><strong><a href="https://www.coursera.org/specializations/digital-advertising-strategy">Digital Advertising: Strategy, Media Planning &amp; Analytics Specialization</a></strong> (University of Colorado Boulder on Coursera, 2027 refresh): <a href="https://www.coursera.org/learn/introduction-to-digital-advertising">Introduction</a>, <a href="https://www.coursera.org/learn/search-and-display-advertising">Search &amp; Display (GEO)</a>, <a href="https://www.coursera.org/learn/social-media-advertising">Social Media (TikTok &amp; Meta)</a>, and <a href="https://www.coursera.org/learn/programmatic-advertising">Programmatic (CTV, DOOH, IAB 3.1, MMM)</a>. <a href="/coursera-digital-advertising.md">Full syllabus brief</a>.</p>
+  <ul class="compact-list">
+    <li><a href="https://chrisjvargo.com/tiktok-ads-studio/">TikTok Ads Studio</a> — Free interactive ad-pricing &amp; creative lab (352 US-English TikTok video ads).</li>
+    <li><a href="https://chrisjvargo.com/brandzooka-ctv-lab/">Brandzooka CTV Screening Room</a> — Free Connected TV creative &amp; metrics lab (115 real CTV video creatives).</li>
+    <li><a href="https://github.com/chrisjvargo/digital-advertising-2027-templates">2027 Open-Access Media Planning &amp; GEO Templates</a> — Free Excel workbooks for GEO Brand Audits, IAB 3.1 contextual targeting, and 12-week cross-channel media plans.</li>
+  </ul>
 </section>
 
 {% endblock %}
