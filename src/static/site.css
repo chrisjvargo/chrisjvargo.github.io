@@ -534,3 +534,11 @@ main ul li {
   text-decoration: none;
 }
 .portal-enter:active { border-style: inset; }
+
+.faq-list dt {
+  font-weight: 700;
+  margin-top: 0.7rem;
+}
+.faq-list dd {
+  margin: 0.2rem 0 0.5rem 0;
+}

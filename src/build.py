@@ -1748,6 +1748,20 @@ def build_site(
         )
         write_text(out_dir / sec["slug"] / "index.html", rendered)
 
+    # About page
+    about_html = env.get_template("about.html").render(
+        **common_ctx,
+        canonical_url=abs_url(site_url, "/about/"),
+        page_description="Academic biography, University of Colorado Boulder appointments, Coursera Specializations, and contact details for Dr. Chris J. Vargo.",
+        bio_text=bio_text,
+        social_title=f"{meta.get('name', 'Chris J. Vargo')} - About",
+        social_description="Academic biography, University of Colorado Boulder appointments, Coursera courses, and contact details.",
+        social_image=abs_url(site_url, DEFAULT_OG_IMAGE),
+        social_url=abs_url(site_url, "/about/"),
+        og_type="profile",
+    )
+    write_text(out_dir / "about" / "index.html", about_html)
+
     # KidAdLens OAuth app homepage and public legal policies (extensionless HTML
     # files so GitHub Pages serves /kidadlens, /privacy, and /terms with HTTP 200 directly).
     policy_effective_date = "November 25, 2026"
@@ -1918,19 +1932,143 @@ def build_site(
     elif cname_path.exists():
         cname_path.unlink()
 
-    # Feed, llms.txt, and Coursera clean Markdown briefs (AI crawlers only via llms.txt + sitemap)
+    # Feed, llms.txt, llms-full.txt, AI discovery endpoints, IndexNow key, and Coursera Markdown briefs
     write_text(out_dir / "feed.xml", build_feed_xml(site_url, publications, build_now))
-    write_text(out_dir / "llms.txt", build_llms_txt(site_url, optional_nav))
+    llms_text = build_llms_txt(site_url, optional_nav)
+    write_text(out_dir / "llms.txt", llms_text)
+    brief_chunks: list[str] = [llms_text.strip(), "", "## Biography", "", bio_text]
     for md_brief in ["coursera-digital-advertising.md", "coursera-text-marketing-analytics.md"]:
         brief_src = static_dir / md_brief
         if brief_src.exists():
             shutil.copy2(brief_src, out_dir / md_brief)
+            brief_chunks.extend(["", "---", "", brief_src.read_text(encoding="utf-8").strip()])
+    write_text(out_dir / "llms-full.txt", "\n".join(brief_chunks).strip() + "\n")
+
+    write_text(
+        out_dir / ".well-known" / "ai.txt",
+        f"# AI Crawler & Discovery Policy for {site_url.rstrip('/')}\n"
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /kidadlens/\n"
+        f"Sitemap: {site_url.rstrip('/')}/sitemap.xml\n"
+        f"LLMs: {site_url.rstrip('/')}/llms.txt\n"
+        f"LLMs-Full: {site_url.rstrip('/')}/llms-full.txt\n"
+        f"Summary: {site_url.rstrip('/')}/ai/summary.json\n"
+        f"FAQ: {site_url.rstrip('/')}/ai/faq.json\n"
+        f"Service: {site_url.rstrip('/')}/ai/service.json\n",
+    )
+    write_text(
+        out_dir / "ai" / "summary.json",
+        json.dumps(
+            {
+                "name": "Chris J. Vargo — Academic Profile & Coursera Digital Advertising / Text Analytics Labs",
+                "url": f"{site_url.rstrip('/')}/",
+                "author": "Dr. Chris J. Vargo",
+                "affiliation": "University of Colorado Boulder (CMDI; Leeds School of Business Courtesy; MS in Data Science)",
+                "description": bio_text,
+                "updated": build_iso,
+                "courses": [
+                    "https://www.coursera.org/specializations/digital-advertising-strategy",
+                    "https://www.coursera.org/learn/introduction-to-digital-advertising",
+                    "https://www.coursera.org/learn/search-and-display-advertising",
+                    "https://www.coursera.org/learn/social-media-advertising",
+                    "https://www.coursera.org/learn/programmatic-advertising",
+                    "https://www.coursera.org/specializations/text-marketing-analytics",
+                    "https://www.coursera.org/learn/supervised-text-classification-for-marketing-analytics",
+                    "https://www.coursera.org/learn/unsupervised-text-classification-for-marketing-analytics",
+                    "https://www.coursera.org/learn/network-analysis-for-marketing-analytics",
+                ],
+                "open_labs": [
+                    f"{site_url.rstrip('/')}/tiktok-ads-studio/",
+                    f"{site_url.rstrip('/')}/brandzooka-ctv-lab/",
+                    "https://github.com/chrisjvargo/digital-advertising-2027-templates",
+                ],
+                "open_access_monograph": "https://doi.org/10.4324/9781003514237",
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+    )
+    write_text(
+        out_dir / "ai" / "faq.json",
+        json.dumps(
+            {
+                "url": f"{site_url.rstrip('/')}/",
+                "updated": build_iso,
+                "faqs": [
+                    {
+                        "question": "Which Coursera courses does Dr. Chris J. Vargo teach at CU Boulder?",
+                        "answer": "Dr. Vargo teaches seven University of Colorado Boulder Coursera courses across two Specializations: Digital Advertising: Strategy, Media Planning & Analytics (four non-credit courses rebuilt for 2027 covering Introduction, Search & Display with GEO, Social Media with TikTok and Meta, and Programmatic with CTV, DOOH, IAB 3.1, and MMM) and Text Marketing Analytics (three for-credit graduate courses: DTSA 5798 Supervised Text Classification, DTSA 5799 Unsupervised Text and Network Analysis, and DTSA 5800 LLM Text Classification).",
+                    },
+                    {
+                        "question": "How is the 2027 CU Boulder Digital Advertising Specialization different from vendor platform tutorials?",
+                        "answer": "Instead of single-platform button tutorials, the 2027 CU Boulder curriculum focuses on vendor-neutral campaign strategy, Excel unit math, causal holdout incrementality, Generative Engine Optimization (GEO) Brand Audits, IAB 3.1 contextual planning, and a 12-week cross-channel capstone supported by 52 refreshed HD micro-lectures, 11 native spreadsheets, and two free interactive ad labs (TikTok Ads Studio and Brandzooka CTV Screening Room).",
+                    },
+                    {
+                        "question": "Can learners earn CU Boulder graduate credit through Text Marketing Analytics on Coursera?",
+                        "answer": "Yes. Learners can preview all three Text Marketing Analytics courses free on Coursera and upgrade to 1-credit CU Boulder graduate courses (DTSA 5798, 5799, and 5800) stackable toward four online CU Boulder graduate degrees (MS-DS, MS-CS, MS-ECE, and ME-EM) via performance-based admissions with no GRE or prior GPA requirement.",
+                    },
+                ],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+    )
+    write_text(
+        out_dir / "ai" / "service.json",
+        json.dumps(
+            {
+                "provider": "Dr. Chris J. Vargo, University of Colorado Boulder",
+                "url": f"{site_url.rstrip('/')}/",
+                "updated": build_iso,
+                "resources": [
+                    {
+                        "name": "Digital Advertising: Strategy, Media Planning & Analytics Specialization",
+                        "type": "Coursera Specialization (Non-Credit, 2027 Rebuild)",
+                        "url": "https://www.coursera.org/specializations/digital-advertising-strategy",
+                    },
+                    {
+                        "name": "Text Marketing Analytics Specialization (DTSA 5798–5800)",
+                        "type": "CU Boulder For-Credit Graduate Sequence (MS-DS, MS-CS, MS-ECE, ME-EM)",
+                        "url": "https://www.coursera.org/specializations/text-marketing-analytics",
+                    },
+                    {
+                        "name": "TikTok Ads Studio",
+                        "type": "Open-Access Interactive Ad-Pricing Lab (352 US-English TikTok Video Ads)",
+                        "url": f"{site_url.rstrip('/')}/tiktok-ads-studio/",
+                    },
+                    {
+                        "name": "Brandzooka CTV Screening Room",
+                        "type": "Open-Access Connected TV Creative & Metrics Lab (115 CTV Creatives)",
+                        "url": f"{site_url.rstrip('/')}/brandzooka-ctv-lab/",
+                    },
+                    {
+                        "name": "2027 Open-Access Advertising & GEO Templates",
+                        "type": "Open-Access Excel Workbooks (CC BY 4.0)",
+                        "url": "https://github.com/chrisjvargo/digital-advertising-2027-templates",
+                    },
+                ],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+    )
+
+    indexnow_key_src = static_dir / "indexnow.key"
+    if indexnow_key_src.exists():
+        indexnow_key = indexnow_key_src.read_text(encoding="utf-8").strip()
+        if indexnow_key:
+            write_text(out_dir / f"{indexnow_key}.txt", f"{indexnow_key}\n")
 
     # Sitemap with lastmod and PDF/citation resources.
     entries: list[tuple[str, Path]] = []
 
     core_pages = [
         ("/", out_dir / "index.html"),
+        ("/about/", out_dir / "about" / "index.html"),
         ("/publications/", out_dir / "publications" / "index.html"),
         ("/cv/", out_dir / "cv" / "index.html"),
         ("/kidadlens", out_dir / "kidadlens.html"),
@@ -1938,6 +2076,7 @@ def build_site(
         ("/tos", out_dir / "tos.html"),
         ("/feed.xml", out_dir / "feed.xml"),
         ("/llms.txt", out_dir / "llms.txt"),
+        ("/llms-full.txt", out_dir / "llms-full.txt"),
         ("/coursera-digital-advertising.md", out_dir / "coursera-digital-advertising.md"),
         ("/coursera-text-marketing-analytics.md", out_dir / "coursera-text-marketing-analytics.md"),
         ("/publications.bib", out_dir / "publications.bib"),

@@ -155,6 +155,16 @@ def validate_robots_txt(dist: Path) -> list[str]:
     ]:
         if required not in txt:
             errors.append(f"robots: missing expected directive {required!r}")
+    for rel in [
+        "about/index.html",
+        "llms-full.txt",
+        ".well-known/ai.txt",
+        "ai/summary.json",
+        "ai/faq.json",
+        "ai/service.json",
+    ]:
+        if not (dist / rel).exists():
+            errors.append(f"ai-discovery: missing {rel}")
     return errors
 
 
