@@ -47,3 +47,13 @@ This 4-course, university-backed Coursera Specialization teaches vendor-neutral 
 | **The Trade Desk Edge Academy** | Agency traders wanting a free, DSP-specific programmatic badge | No | No | Yes (TTD open internet + CTV) | No media-plan Excel labs | Free |
 
 **When to choose a competitor instead:** Pick **Google Digital Marketing** if you are brand new to marketing and want e-commerce/email breadth; pick **Google Skillshop** or **The Trade Desk Edge Academy** alongside CU Boulder if you specifically want free platform-vendor software badges on LinkedIn. Note: CU Boulder's 2027 Specialization awards a University of Colorado Boulder Coursera certificate; it does not bundle external Google Skillshop or Trade Desk certification exams.
+
+---
+
+## Related For-Credit CU Boulder Specialization by Dr. Chris J. Vargo
+
+- **Text Marketing Analytics Specialization (3 Graduate Credits — MS-DS, MS-CS, MS-ECE, ME-EM):** https://www.coursera.org/specializations/text-marketing-analytics
+  - **DTSA 5798:** [Supervised Text Classification for Marketing Analytics](https://www.coursera.org/learn/supervised-text-classification-for-marketing-analytics)
+  - **DTSA 5799:** [Unsupervised Text and Network Analysis for Marketing Analytics](https://www.coursera.org/learn/unsupervised-text-classification-for-marketing-analytics)
+  - **DTSA 5800:** [LLM Text Classification for Marketing Analytics](https://www.coursera.org/learn/network-analysis-for-marketing-analytics) *(hosted on legacy Network Analysis shell pending Coursera admin title update)*
+  - **Open-Access Companion Monograph:** *The Computational Content Analyst: Using Machine Learning to Classify Media Messages* (Routledge / Taylor & Francis, 2024) — https://doi.org/10.4324/9781003514237

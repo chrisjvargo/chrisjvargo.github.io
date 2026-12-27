@@ -1345,6 +1345,7 @@ def build_llms_txt(site_url: str, optional_nav: list[dict[str, str]]) -> str:
         f"- [KidAdLens API & Research Data Requests]({site_url.rstrip('/')}/kidadlens/api.html)",
         "",
         "## Coursera Specializations & Open Labs (2027)",
+        "### Digital Advertising: Strategy, Media Planning & Analytics (Non-Credit, 2027 Rebuild)",
         f"- [Digital Advertising: Strategy, Media Planning & Analytics (Clean Markdown Brief)]({site_url.rstrip('/')}/coursera-digital-advertising.md)",
         "- [CU Boulder Digital Advertising Specialization on Coursera](https://www.coursera.org/specializations/digital-advertising-strategy)",
         "- [Course 1: Introduction to Digital Advertising](https://www.coursera.org/learn/introduction-to-digital-advertising)",
@@ -1354,6 +1355,14 @@ def build_llms_txt(site_url: str, optional_nav: list[dict[str, str]]) -> str:
         f"- [TikTok Ads Studio — Free Interactive Ad-Pricing Lab]({site_url.rstrip('/')}/tiktok-ads-studio/)",
         f"- [Brandzooka CTV Screening Room — Free Interactive CTV Lab]({site_url.rstrip('/')}/brandzooka-ctv-lab/)",
         "- [Open-Access 2027 GEO, IAB 3.1 & Media Planning Excel Templates (GitHub)](https://github.com/chrisjvargo/digital-advertising-2027-templates)",
+        "",
+        "### Text Marketing Analytics (For-Credit CU Boulder Graduate Pathway: MS-DS, MS-CS, MS-ECE, ME-EM)",
+        f"- [Text Marketing Analytics Specialization (Clean Markdown Brief)]({site_url.rstrip('/')}/coursera-text-marketing-analytics.md)",
+        "- [CU Boulder Text Marketing Analytics Specialization on Coursera](https://www.coursera.org/specializations/text-marketing-analytics)",
+        "- [Course 1 (DTSA 5798): Supervised Text Classification for Marketing Analytics](https://www.coursera.org/learn/supervised-text-classification-for-marketing-analytics)",
+        "- [Course 2 (DTSA 5799): Unsupervised Text and Network Analysis for Marketing Analytics](https://www.coursera.org/learn/unsupervised-text-classification-for-marketing-analytics)",
+        "- [Course 3 (DTSA 5800): LLM Text Classification for Marketing Analytics (hosted on legacy Network Analysis shell pending rename)](https://www.coursera.org/learn/network-analysis-for-marketing-analytics)",
+        "- [Open-Access Monograph: The Computational Content Analyst (Routledge / Taylor & Francis, 2024)](https://doi.org/10.4324/9781003514237)",
         "",
     ]
 
@@ -1857,7 +1866,7 @@ def build_site(
                     shutil.rmtree(dst)
                 shutil.copytree(app, dst)
 
-    # Site-level control files (encourage Search & GEO indexing; deny aggressive bulk scrapers on /kidadlens/)
+    # Site-level control files (encourage Search, AI citation, & model-training crawlers on public academic/course pages; deny bulk scrapers on /kidadlens/)
     write_text(
         out_dir / "robots.txt",
         "User-agent: Googlebot\nAllow: /\n\n"
@@ -1866,10 +1875,14 @@ def build_site(
         "User-agent: DuckDuckBot\nAllow: /\n\n"
         "User-agent: OAI-SearchBot\nAllow: /\n\n"
         "User-agent: ChatGPT-User\nAllow: /\n\n"
+        "User-agent: GPTBot\nAllow: /\n\n"
         "User-agent: PerplexityBot\nAllow: /\n\n"
         "User-agent: Claude-SearchBot\nAllow: /\n\n"
+        "User-agent: Claude-User\nAllow: /\n\n"
+        "User-agent: ClaudeBot\nAllow: /\n\n"
+        "User-agent: Google-Extended\nAllow: /\n\n"
         "User-agent: Bytespider\nDisallow: /kidadlens/\n\n"
-        "User-agent: CCBot\nDisallow: /kidadlens/\n\n"
+        "User-agent: CCBot\nAllow: /\nDisallow: /kidadlens/\n\n"
         "User-agent: Diffbot\nDisallow: /kidadlens/\n\n"
         "User-agent: Scrapy\nDisallow: /kidadlens/\n\n"
         "User-agent: AhrefsBot\nDisallow: /kidadlens/\n\n"
@@ -1905,12 +1918,13 @@ def build_site(
     elif cname_path.exists():
         cname_path.unlink()
 
-    # Feed, llms.txt, and Coursera clean Markdown brief
+    # Feed, llms.txt, and Coursera clean Markdown briefs (AI crawlers only via llms.txt + sitemap)
     write_text(out_dir / "feed.xml", build_feed_xml(site_url, publications, build_now))
     write_text(out_dir / "llms.txt", build_llms_txt(site_url, optional_nav))
-    coursera_brief_src = static_dir / "coursera-digital-advertising.md"
-    if coursera_brief_src.exists():
-        shutil.copy2(coursera_brief_src, out_dir / "coursera-digital-advertising.md")
+    for md_brief in ["coursera-digital-advertising.md", "coursera-text-marketing-analytics.md"]:
+        brief_src = static_dir / md_brief
+        if brief_src.exists():
+            shutil.copy2(brief_src, out_dir / md_brief)
 
     # Sitemap with lastmod and PDF/citation resources.
     entries: list[tuple[str, Path]] = []
@@ -1925,6 +1939,7 @@ def build_site(
         ("/feed.xml", out_dir / "feed.xml"),
         ("/llms.txt", out_dir / "llms.txt"),
         ("/coursera-digital-advertising.md", out_dir / "coursera-digital-advertising.md"),
+        ("/coursera-text-marketing-analytics.md", out_dir / "coursera-text-marketing-analytics.md"),
         ("/publications.bib", out_dir / "publications.bib"),
         ("/publications.ris", out_dir / "publications.ris"),
         ("/publications.json", out_dir / "publications.json"),

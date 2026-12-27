@@ -94,6 +94,8 @@ def validate_home_page(dist: Path) -> list[str]:
         "Read the preprint →",
         'href="/service/"',
         "/coursera-digital-advertising.md",
+        "/coursera-text-marketing-analytics.md",
+        "modern-regression-analysis-in-r",
     ]
     for phrase in forbidden:
         if phrase in html_text:
@@ -115,16 +117,44 @@ def validate_teaching_page(dist: Path) -> list[str]:
         'href="https://www.coursera.org/learn/search-and-display-advertising"',
         'href="https://www.coursera.org/learn/social-media-advertising"',
         'href="https://www.coursera.org/learn/programmatic-advertising"',
+        'href="https://www.coursera.org/specializations/text-marketing-analytics"',
+        'href="https://www.coursera.org/learn/supervised-text-classification-for-marketing-analytics"',
+        'href="https://www.coursera.org/learn/unsupervised-text-classification-for-marketing-analytics"',
+        'href="https://www.coursera.org/learn/network-analysis-for-marketing-analytics"',
+        'href="https://doi.org/10.4324/9781003514237"',
         'href="https://chrisjvargo.com/tiktok-ads-studio/"',
         'href="https://chrisjvargo.com/brandzooka-ctv-lab/"',
     ]:
         if required not in html_text:
             errors.append(f"teaching: missing clickable link {required!r}")
-    for forbidden in ["(https://www.coursera.org/", "(https://chrisjvargo.com/", ".md\""]:
+    for forbidden in ["(https://www.coursera.org/", "(https://chrisjvargo.com/", ".md\"", "modern-regression-analysis-in-r"]:
         if forbidden in html_text:
-            errors.append(f"teaching: forbidden raw URL or .md link present {forbidden!r}")
+            errors.append(f"teaching: forbidden raw URL, excluded course, or .md link present {forbidden!r}")
     if html_text.count("Introduction to Digital Advertising") != 1:
         errors.append("teaching: duplicate course listing detected for Introduction to Digital Advertising")
+    return errors
+
+
+def validate_robots_txt(dist: Path) -> list[str]:
+    errors: list[str] = []
+    robots_path = dist / "robots.txt"
+    if not robots_path.exists():
+        return ["robots: missing robots.txt"]
+    txt = robots_path.read_text(encoding="utf-8", errors="ignore")
+    for required in [
+        "User-agent: Googlebot",
+        "User-agent: Bingbot",
+        "User-agent: OAI-SearchBot",
+        "User-agent: ChatGPT-User",
+        "User-agent: GPTBot",
+        "User-agent: PerplexityBot",
+        "User-agent: Claude-SearchBot",
+        "User-agent: ClaudeBot",
+        "User-agent: Google-Extended",
+        "User-agent: CCBot\nAllow: /\nDisallow: /kidadlens/",
+    ]:
+        if required not in txt:
+            errors.append(f"robots: missing expected directive {required!r}")
     return errors
 
 
@@ -318,6 +348,7 @@ def main() -> None:
     all_errors: list[str] = []
     all_errors.extend(validate_home_page(dist))
     all_errors.extend(validate_teaching_page(dist))
+    all_errors.extend(validate_robots_txt(dist))
     all_errors.extend(validate_cv_page(dist))
     all_errors.extend(validate_kidadlens_pages(dist, site_url))
     for record in records:
