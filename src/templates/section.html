@@ -4,21 +4,26 @@
 <section>
   <h2>{{ section.title }}</h2>
 
-  {% if section.entries %}
+  {% if section.entries_html %}
     <ul>
-      {% for entry in section.entries %}
-        <li>{{ entry }}</li>
+      {% for entry in section.entries_html %}
+        <li>{{ entry | safe }}</li>
       {% endfor %}
     </ul>
   {% endif %}
 
   {% for sub in section.subsections %}
     <h3>{{ sub.title }}</h3>
+    {% for intro in sub.intros_html or [] %}
+      <p>{{ intro | safe }}</p>
+    {% endfor %}
+    {% if sub.entries_html %}
     <ul>
-      {% for entry in sub.entries %}
-        <li>{{ entry }}</li>
+      {% for entry in sub.entries_html %}
+        <li>{{ entry | safe }}</li>
       {% endfor %}
     </ul>
+    {% endif %}
   {% endfor %}
 </section>
 {% endblock %}

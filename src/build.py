@@ -1256,18 +1256,41 @@ def build_publication_records(
 
 def flatten_section_entries(section: dict[str, Any]) -> dict[str, Any]:
     direct_entries = section.get("entries", []) or []
+    direct_entries_html = list(section.get("entries_html", []) or [html.escape(e) for e in direct_entries])
     direct_items = [x.get("text") for x in (section.get("items", []) or []) if x.get("text")]
+    direct_items_html = [
+        x.get("html") or html.escape(x.get("text", ""))
+        for x in (section.get("items", []) or [])
+        if x.get("text")
+    ]
 
     subsections = []
     for sub in section.get("subsections", []) or []:
         sub_entries = list(sub.get("entries", []) or [])
+        sub_entries_html = list(sub.get("entries_html", []) or [html.escape(e) for e in sub_entries])
         sub_entries.extend([x.get("text") for x in (sub.get("items", []) or []) if x.get("text")])
-        if sub_entries:
-            subsections.append({"title": sub.get("title"), "entries": sub_entries})
+        sub_entries_html.extend(
+            [
+                x.get("html") or html.escape(x.get("text", ""))
+                for x in (sub.get("items", []) or [])
+                if x.get("text")
+            ]
+        )
+        sub_intros_html = list(sub.get("intros_html", []) or [])
+        if sub_entries or sub_intros_html:
+            subsections.append(
+                {
+                    "title": sub.get("title"),
+                    "intros_html": sub_intros_html,
+                    "entries": sub_entries,
+                    "entries_html": sub_entries_html,
+                }
+            )
 
     return {
         "title": section.get("title"),
         "entries": direct_entries + direct_items,
+        "entries_html": direct_entries_html + direct_items_html,
         "subsections": subsections,
     }
 
@@ -1369,6 +1392,7 @@ def build_site(
 
     build_now = dt.datetime.now(dt.timezone.utc)
     build_timestamp = build_now.strftime("%Y-%m-%d %H:%M UTC")
+    build_iso = build_now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     cv_data = parse_cv(input_tex)
     ensure_dir(SCRIPT_DIR / "cache")
@@ -1539,6 +1563,7 @@ def build_site(
         "nav": nav,
         "academic_path": academic_path,
         "build_timestamp": build_timestamp,
+        "build_iso": build_iso,
         "site_url": site_url.rstrip("/"),
     }
 

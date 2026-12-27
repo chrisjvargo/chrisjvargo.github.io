@@ -93,12 +93,38 @@ def validate_home_page(dist: Path) -> list[str]:
         "Read the clean, final preprint",
         "Read the preprint →",
         'href="/service/"',
+        "/coursera-digital-advertising.md",
     ]
     for phrase in forbidden:
         if phrase in html_text:
             errors.append(f"home: forbidden stale homepage phrase is present {phrase!r}")
     if html_text.find("<h2>Profile</h2>") > html_text.find("Current Research"):
         errors.append("home: Profile must appear before Current Research")
+    return errors
+
+
+def validate_teaching_page(dist: Path) -> list[str]:
+    errors: list[str] = []
+    teaching_index = dist / "teaching" / "index.html"
+    if not teaching_index.exists():
+        return ["teaching: missing /teaching/ index.html"]
+    html_text = teaching_index.read_text(encoding="utf-8", errors="ignore")
+    for required in [
+        'href="https://www.coursera.org/specializations/digital-advertising-strategy"',
+        'href="https://www.coursera.org/learn/introduction-to-digital-advertising"',
+        'href="https://www.coursera.org/learn/search-and-display-advertising"',
+        'href="https://www.coursera.org/learn/social-media-advertising"',
+        'href="https://www.coursera.org/learn/programmatic-advertising"',
+        'href="https://chrisjvargo.com/tiktok-ads-studio/"',
+        'href="https://chrisjvargo.com/brandzooka-ctv-lab/"',
+    ]:
+        if required not in html_text:
+            errors.append(f"teaching: missing clickable link {required!r}")
+    for forbidden in ["(https://www.coursera.org/", "(https://chrisjvargo.com/", ".md\""]:
+        if forbidden in html_text:
+            errors.append(f"teaching: forbidden raw URL or .md link present {forbidden!r}")
+    if html_text.count("Introduction to Digital Advertising") != 1:
+        errors.append("teaching: duplicate course listing detected for Introduction to Digital Advertising")
     return errors
 
 
@@ -291,6 +317,7 @@ def main() -> None:
     site_url = args.site_url.rstrip("/")
     all_errors: list[str] = []
     all_errors.extend(validate_home_page(dist))
+    all_errors.extend(validate_teaching_page(dist))
     all_errors.extend(validate_cv_page(dist))
     all_errors.extend(validate_kidadlens_pages(dist, site_url))
     for record in records:

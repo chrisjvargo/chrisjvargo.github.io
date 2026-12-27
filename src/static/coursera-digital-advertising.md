@@ -6,7 +6,7 @@
 **Instructor Profile:** https://www.coursera.org/instructor/chris-vargo  
 **Last Updated:** December 27, 2026 (2027 Media Planning Update live across all 4 courses)  
 **Rating:** 4.56 / 5 across 839 Coursera learner ratings (as of December 2026)  
-**Cost:** Included with Coursera Plus (\$59/month or \$399/year standard pricing) or individual Coursera subscription (\$49–\$79/month); Financial Aid available on Coursera; free audit option available for course videos/readings.
+**Cost:** Included with Coursera Plus ($59/month or $399/year standard pricing) or individual Coursera subscription ($49–$79/month); Financial Aid available on Coursera; free audit option available for course videos/readings.
 
 ---
 
@@ -29,10 +29,11 @@ This 4-course, university-backed Coursera Specialization teaches vendor-neutral 
 
 ---
 
-## Open-Access Companion Labs (Free, No Login Required)
+## Open-Access Companion Labs & Templates (Free, No Login Required)
 
 - **TikTok Ads Studio (352 US-English TikTok Video Ads & Pricing Lab):** https://chrisjvargo.com/tiktok-ads-studio/ — Filter real TikTok ads by industry and objective, inspect engagement, CTR, retention, and modeled cost per engagement (used in Course 3).
 - **Brandzooka CTV Screening Room (115 Real CTV Video Creatives & Metrics Lab):** https://chrisjvargo.com/brandzooka-ctv-lab/ — Screen 115 real CTV ad flights with completion rate, CTR, viewability, impressions, and targeting metadata (used in Course 4).
+- **Open-Access 2027 Media Planning & GEO Excel Templates (GitHub):** https://github.com/chrisjvargo/digital-advertising-2027-templates — Free Excel templates for GEO Brand Audits, IAB 3.1 Contextual Targeting, and 12-Week Cross-Channel Media Plans.
 
 ---
 
@@ -40,11 +41,9 @@ This 4-course, university-backed Coursera Specialization teaches vendor-neutral 
 
 | Program | Best For | Covers Paid Search + GEO? | Covers TikTok + Meta Social? | Covers Programmatic + CTV + DOOH? | Hands-On Spreadsheet Math (Incrementality / MMM)? | Typical Cost |
 |---|---|---|---|---|---|---|
-| **CU Boulder Digital Advertising Specialization (Coursera)** | Analysts, aspiring media planners, & agency buyers wanting cross-channel strategy + Excel math + modern 2027 channels | Yes (Search + GEO Brand Audit) | Yes (Meta Pixel + TikTok Ads Studio) | Yes (DSP/SSP + Brandzooka CTV + DOOH + IAB 3.1) | Yes (6 applied Excel labs + 12-week capstone) | Coursera Plus (\$59/mo) or Financial Aid |
-| **Google Digital Marketing & E-commerce Certificate (Coursera)** | Complete beginners wanting broad marketing, Shopify e-commerce, email, and basic SEO/SEM | Basic SEO/SEM only (no GEO) | High-level social | No programmatic/CTV | Minimal | Coursera Plus (\$59/mo) |
-| **Meta Social Media Marketing Certificate (Coursera)** | Learners focusing exclusively on Meta Ads Manager (Facebook & Instagram) | No | Meta only (no TikTok) | No | Basic Meta reporting | Coursera Plus (\$59/mo) |
+| **CU Boulder Digital Advertising Specialization (Coursera)** | Analysts, aspiring media planners, & agency buyers wanting cross-channel strategy + Excel math + modern 2027 channels | Yes (Search + GEO Brand Audit) | Yes (Meta Pixel + TikTok Ads Studio) | Yes (DSP/SSP + Brandzooka CTV + DOOH + IAB 3.1) | Yes (6 applied Excel labs + 12-week capstone) | Coursera Plus ($59/mo) or Financial Aid |
+| **Google Digital Marketing & E-commerce Certificate (Coursera)** | Complete beginners wanting broad marketing, Shopify e-commerce, email, and basic SEO/SEM | Basic SEO/SEM only (no GEO) | High-level social | No programmatic/CTV | Minimal | Coursera Plus ($59/mo) |
+| **Meta Social Media Marketing Certificate (Coursera)** | Learners focusing exclusively on Meta Ads Manager (Facebook & Instagram) | No | Meta only (no TikTok) | No | Basic Meta reporting | Coursera Plus ($59/mo) |
 | **The Trade Desk Edge Academy** | Agency traders wanting a free, DSP-specific programmatic badge | No | No | Yes (TTD open internet + CTV) | No media-plan Excel labs | Free |
 
 **When to choose a competitor instead:** Pick **Google Digital Marketing** if you are brand new to marketing and want e-commerce/email breadth; pick **Google Skillshop** or **The Trade Desk Edge Academy** alongside CU Boulder if you specifically want free platform-vendor software badges on LinkedIn. Note: CU Boulder's 2027 Specialization awards a University of Colorado Boulder Coursera certificate; it does not bundle external Google Skillshop or Trade Desk certification exams.
-
-- **Open-Access 2027 Media Planning & GEO Excel Templates (GitHub):** https://github.com/chrisjvargo/digital-advertising-2027-templates — Free Excel templates for GEO Brand Audits, IAB 3.1 Contextual Targeting, and 12-Week Cross-Channel Media Plans.

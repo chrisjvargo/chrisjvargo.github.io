@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 from pathlib import Path
@@ -75,6 +76,46 @@ def clean_latex_text(text: str) -> str:
     text = text.replace("{", "").replace("}", "")
     text = re.sub(r"\s+", " ", text).strip()
     return text
+
+
+def linkify_plain_html(escaped_text: str) -> str:
+    def _repl(match: re.Match[str]) -> str:
+        raw_url = match.group(0)
+        trailing = ""
+        while raw_url and raw_url[-1] in ".,;:)]}":
+            trailing = raw_url[-1] + trailing
+            raw_url = raw_url[:-1]
+        if not raw_url:
+            return match.group(0)
+        return f'<a href="{raw_url}">{raw_url}</a>{trailing}'
+
+    return re.sub(r"https?://[^\s<>&\"']+", _repl, escaped_text)
+
+
+def clean_latex_to_html(text: str) -> str:
+    text = strip_latex_math(text)
+    anchors: list[tuple[str, str]] = []
+
+    def _store_href(match: re.Match[str]) -> str:
+        url = match.group(1).strip()
+        label = clean_latex_text(match.group(2))
+        token = f"XXLINKTOKEN{len(anchors)}XX"
+        anchors.append((token, f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>'))
+        return token
+
+    def _store_url(match: re.Match[str]) -> str:
+        url = match.group(1).strip()
+        token = f"XXLINKTOKEN{len(anchors)}XX"
+        anchors.append((token, f'<a href="{html.escape(url, quote=True)}">{html.escape(url)}</a>'))
+        return token
+
+    text = HREF_CMD_RE.sub(_store_href, text)
+    text = URL_CMD_RE.sub(_store_url, text)
+    cleaned = clean_latex_text(text)
+    escaped = linkify_plain_html(html.escape(cleaned))
+    for token, anchor in anchors:
+        escaped = escaped.replace(token, anchor)
+    return escaped
 
 
 def extract_urls(raw_item: str) -> list[str]:
@@ -202,6 +243,34 @@ def parse_command_entries(lines: list[str]) -> list[str]:
     return entries
 
 
+def parse_command_entries_html(lines: list[str]) -> list[str]:
+    entries: list[str] = []
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith(r"\cventry"):
+            args = parse_braced_args(stripped, "cventry", 3)
+            if args:
+                title, date, place = [clean_latex_to_html(x) for x in args]
+                entries.append("; ".join(x for x in [title, date, place] if x))
+        elif stripped.startswith(r"\cvcourse"):
+            args = parse_braced_args(stripped, "cvcourse", 3)
+            if args:
+                title, term, note = [clean_latex_to_html(x) for x in args]
+                entries.append("; ".join(x for x in [title, term, note] if x))
+    return entries
+
+
+def parse_intro_paragraphs_html(lines: list[str]) -> list[str]:
+    intros: list[str] = []
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith(r"{\small ") and stripped.endswith(r"}\par"):
+            body = stripped[len(r"{\small ") : -len(r"}\par")].strip()
+            if body:
+                intros.append(clean_latex_to_html(body))
+    return intros
+
+
 def build_item(raw_item: str) -> dict[str, Any]:
     urls = extract_urls(raw_item)
     doi = None
@@ -216,6 +285,7 @@ def build_item(raw_item: str) -> dict[str, Any]:
     return {
         "raw": raw_item.strip(),
         "text": text,
+        "html": clean_latex_to_html(raw_item),
         "urls": urls,
         "doi": doi,
         "year": extract_year(raw_item),
@@ -280,11 +350,15 @@ def parse_subsections(section_lines: list[str]) -> list[dict[str, Any]]:
             return
         items = [build_item(x) for x in parse_list_items(current_lines)]
         entries = parse_command_entries(current_lines)
+        entries_html = parse_command_entries_html(current_lines)
+        intros_html = parse_intro_paragraphs_html(current_lines)
         subsections.append(
             {
                 "title": current_title,
                 "items": items,
                 "entries": entries,
+                "entries_html": entries_html,
+                "intros_html": intros_html,
             }
         )
         current_title = None
@@ -313,13 +387,21 @@ def parse_sections(tex: str) -> list[dict[str, Any]]:
         if current_title is None:
             return
 
-        section_entries = parse_command_entries(current_lines)
-        section_items = [build_item(x) for x in parse_list_items(current_lines)]
+        direct_lines: list[str] = []
+        for ln in current_lines:
+            if SUBSECTION_RE.match(ln.strip()):
+                break
+            direct_lines.append(ln)
+
+        section_entries = parse_command_entries(direct_lines)
+        section_entries_html = parse_command_entries_html(direct_lines)
+        section_items = [build_item(x) for x in parse_list_items(direct_lines)]
         subsections = parse_subsections(current_lines)
 
         section_obj: dict[str, Any] = {
             "title": current_title,
             "entries": section_entries,
+            "entries_html": section_entries_html,
             "items": section_items,
             "subsections": subsections,
         }
