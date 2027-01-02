@@ -23,6 +23,8 @@ if str(SCRIPT_DIR) not in sys.path:
 from merge_preprints import attach_preprints, normalize_doi  # noqa: E402
 from parse_cv import clean_latex_text, parse_cv  # noqa: E402
 from legal_hub import (  # noqa: E402
+    DISCOVERY_PROOF_MATRIX,
+    EMPIRICAL_CAPABILITY_PILLARS,
     LEGAL_HUB_FAQS,
     LEGAL_HUB_MD_PATH,
     LEGAL_HUB_PATH,
@@ -1863,12 +1865,17 @@ def build_site(
             "for Dr. Christopher J. Vargo, University of Colorado Boulder."
         ),
         legal_hub_jsonld=build_legal_hub_jsonld(site_url, build_iso),
+        capability_pillars=EMPIRICAL_CAPABILITY_PILLARS,
+        proof_matrix=DISCOVERY_PROOF_MATRIX,
         public_matters=PUBLIC_TESTIMONY_AND_MATTERS,
         practice_areas=PRACTICE_AREAS,
         briefs=METHODOLOGY_BRIEFS,
         faqs=LEGAL_HUB_FAQS,
-        social_title="Forensic Research, Public Testimony & Expert Witness Qualifications | Chris J. Vargo",
-        social_description="Public testimony record, empirical research labs, and methodology briefs for Dr. Chris J. Vargo (CU Boulder).",
+        social_title="Empirical Marketing & Ad-Tech Forensics | Chris J. Vargo, Ph.D.",
+        social_description=(
+            "Independent empirical proof for marketing fraud, ad-tech telemetry, privacy opt-outs, and platform-metric "
+            "disputes — from bilingual surveys to live wire surveillance and private on-premise AI auditing."
+        ),
         social_image=abs_url(site_url, DEFAULT_OG_IMAGE),
         social_url=abs_url(site_url, LEGAL_HUB_PATH),
         og_type="profile",

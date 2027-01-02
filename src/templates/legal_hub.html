@@ -1,30 +1,287 @@
 {% extends "base.html" %}
-{% set page_title = "Forensic Research, Public Testimony & Expert Witness Qualifications" %}
+{% set page_title = "Empirical Marketing & Ad-Tech Forensics | Public Testimony & Lab Capabilities" %}
 {% block head_extra %}
 <meta name="author" content="Christopher J. Vargo, Ph.D.">
 <meta property="article:modified_time" content="{{ build_iso }}">
+<style>
+  /* Scoped CU Boulder Obsidian & Gold Editorial Presentation for /expert-witness/ only */
+  .ew-hero {
+    background: linear-gradient(155deg, #0b0b0c 0%, #17171a 68%, #211d15 100%);
+    color: #f4f4f6;
+    border-top: 5px solid #cfb87c;
+    border-radius: 8px;
+    padding: 2rem 2rem 1.75rem;
+    margin: 0.5rem 0 1.8rem;
+    font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .ew-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e0cc95;
+    margin: 0 0 0.6rem;
+  }
+  .ew-hero h2 {
+    color: #ffffff;
+    font-size: 1.95rem;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.85rem;
+    border: 0;
+    padding: 0;
+  }
+  .ew-hero h2 span {
+    color: #e0cc95;
+  }
+  .ew-hero p.ew-lead {
+    font-size: 1.04rem;
+    line-height: 1.55;
+    color: #dcdfe4;
+    margin: 0 0 1.25rem;
+    max-width: 64ch;
+  }
+  .ew-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 0.75rem;
+    margin: 1.2rem 0 1.3rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(207, 184, 124, 0.35);
+  }
+  .ew-kpi {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(207, 184, 124, 0.28);
+    border-radius: 6px;
+    padding: 0.7rem 0.8rem;
+  }
+  .ew-kpi strong {
+    display: block;
+    font-size: 1.3rem;
+    line-height: 1.1;
+    color: #e0cc95;
+    font-weight: 800;
+  }
+  .ew-kpi span {
+    display: block;
+    font-size: 0.74rem;
+    line-height: 1.3;
+    color: #c8ccd2;
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .ew-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 0.4rem;
+  }
+  .ew-btn-primary {
+    display: inline-block;
+    background: #cfb87c;
+    color: #0b0b0c !important;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.6rem 1.15rem;
+    border-radius: 5px;
+    text-decoration: none !important;
+  }
+  .ew-btn-primary:hover {
+    background: #e0cc95;
+  }
+  .ew-btn-ghost {
+    display: inline-block;
+    border: 1px solid rgba(207, 184, 124, 0.65);
+    color: #f4f4f6 !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.56rem 1.05rem;
+    border-radius: 5px;
+    text-decoration: none !important;
+  }
+  .ew-btn-ghost:hover {
+    background: rgba(207, 184, 124, 0.14);
+  }
+  .ew-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.8rem;
+  }
+  .ew-pillar {
+    background: #faf9f5;
+    border: 1px solid #dfd8c5;
+    border-top: 4px solid #0b0b0c;
+    border-radius: 6px;
+    padding: 1.15rem 1.2rem;
+    font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .ew-pillar-num {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #7c6630;
+    text-transform: uppercase;
+    margin: 0 0 0.25rem;
+  }
+  .ew-pillar h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1.08rem;
+    line-height: 1.25;
+    color: #0b0b0c;
+  }
+  .ew-pillar-tagline {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2b2d30;
+    margin: 0 0 0.45rem;
+    line-height: 1.4;
+  }
+  .ew-pillar-metrics {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0b0b0c;
+    background: #efe6cd;
+    padding: 0.38rem 0.6rem;
+    border-radius: 4px;
+    margin: 0 0 0.6rem;
+    line-height: 1.35;
+  }
+  .ew-pillar p.ew-pillar-body {
+    font-size: 0.9rem;
+    line-height: 1.52;
+    color: #323539;
+    margin: 0;
+  }
+  .ew-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.9rem 0 1.8rem;
+    font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9rem;
+  }
+  .ew-matrix th {
+    background: #0b0b0c;
+    color: #e0cc95;
+    text-align: left;
+    padding: 0.7rem 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border: 1px solid #0b0b0c;
+  }
+  .ew-matrix td {
+    padding: 0.75rem 0.85rem;
+    border: 1px solid #dfd8c5;
+    vertical-align: top;
+    line-height: 1.48;
+  }
+  .ew-matrix tr:nth-child(even) td {
+    background: #faf9f5;
+  }
+  .ew-matter {
+    border-left: 4px solid #cfb87c;
+    padding: 0.2rem 0 0.2rem 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .ew-scope {
+    background: #f5f3ec;
+    border: 1px solid #dfd8c5;
+    border-radius: 6px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: 1.2rem 0 1.6rem;
+  }
+  @media (max-width: 640px) {
+    .ew-hero { padding: 1.35rem 1.15rem; }
+    .ew-hero h2 { font-size: 1.5rem; }
+  }
+</style>
 <script type="application/ld+json">
 {{ legal_hub_jsonld | safe }}
 </script>
 {% endblock %}
 {% block content %}
-<section class="profile-intro">
-  <p class="eyebrow">University of Colorado Boulder · Independent Empirical Forensics</p>
-  <h2>Forensic Research, Public Testimony &amp; Expert Witness Qualifications</h2>
-  <p>
-    Dr. Christopher J. Vargo is an Associate Professor of Advertising (CMCI), Associate Professor of Information Management and Analytics (Courtesy, Leeds School of Business), and Graduate Faculty Member in the M.S. in Data Science program at the University of Colorado Boulder. His empirical research audits programmatic ad exchanges, mobile app ad SDKs, AI-assisted marketing funnels, platform user logs, content-moderation algorithms, and wagering advertising.
+<section class="ew-hero" aria-label="Empirical Forensics Overview">
+  <p class="ew-eyebrow">University of Colorado Boulder · Independent Empirical Forensics</p>
+  <h2>Proving Marketing &amp; Ad-Tech Claims at Scale — <span>Even When Discovery Is Incomplete.</span></h2>
+  <p class="ew-lead">
+    Dr. Christopher J. Vargo is an Associate Professor of Advertising (CMCI), Associate Professor of Information Management and Analytics (Leeds School of Business), and Graduate Faculty Member in Data Science at CU Boulder. When platform self-reporting falls short or discovery is contested, his lab builds concrete, reproducible empirical proof — spanning bilingual consumer surveys, multi-terabyte public archives, live mobile and web wire surveillance, and private on-premise AI auditing across millions of ads and user logs.
   </p>
-  <p>
-    <em>Scope boundary:</em> Technical evaluations and testimony are limited strictly to empirical, computational, statistical, and documentary analysis grounded in reproducible data and peer-reviewed methodology. Dr. Vargo does not offer legal conclusions or opine on legal liability, state of mind, or witness credibility.
-  </p>
+  <div class="ew-kpi-strip">
+    <div class="ew-kpi">
+      <strong>5.91M+</strong>
+      <span>OpenRTB &amp; SDK Wire Txns (46 Countries)</span>
+    </div>
+    <div class="ew-kpi">
+      <strong>2.38M</strong>
+      <span>Live Mobile App Ads (591 Isolated Apps)</span>
+    </div>
+    <div class="ew-kpi">
+      <strong>2.92M</strong>
+      <span>Passive Clickstream Events (3,360 Journeys)</span>
+    </div>
+    <div class="ew-kpi">
+      <strong>FRE 702</strong>
+      <span>Admitted SQL Forensics · Federal Jury Trial</span>
+    </div>
+  </div>
+  <div class="ew-cta-row">
+    <a class="ew-btn-primary" href="mailto:christopher.vargo@colorado.edu?subject=Confidential%20Conflict%20Check%20%E2%80%94%20Empirical%20Marketing%20Forensics">Request Confidential Conflict Check</a>
+    <a class="ew-btn-ghost" href="#proof-matrix">See Independent Evidence Stack</a>
+    <a class="ew-btn-ghost" href="#public-record">Federal Court &amp; Testimony Record</a>
+  </div>
 </section>
 
-<section>
+<section id="evidence-stack">
+  <h3>Four-Pillar Empirical Evidence &amp; Compute Stack</h3>
+  <p>From traditional courtroom surveys to bleeding-edge device surveillance and private local AI — designed to verify what actually ran on screens, on the wire, and inside raw databases.</p>
+  <div class="ew-pillars">
+    {% for pillar in capability_pillars %}
+    <article class="ew-pillar">
+      <p class="ew-pillar-num">Pillar {{ pillar.number }}</p>
+      <h4>{{ pillar.title }}</h4>
+      <p class="ew-pillar-tagline">{{ pillar.tagline }}</p>
+      <p class="ew-pillar-metrics">{{ pillar.metrics }}</p>
+      <p class="ew-pillar-body">{{ pillar.detail }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="proof-matrix">
+  <h3>How Independent Empirical Proof Closes Discovery Gaps</h3>
+  <p>Counsel often cannot rely solely on opposing-party dashboards or delayed productions. Below is how observable telemetry, historical archives, surveys, and private AI verify contested claims at scale.</p>
+  <table class="ew-matrix">
+    <thead>
+      <tr>
+        <th style="width: 34%;">What Counsel Needs to Prove</th>
+        <th>Independent Data, Telemetry &amp; AI Pipeline</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in proof_matrix %}
+      <tr>
+        <td><strong>{{ row.challenge }}</strong></td>
+        <td>
+          {{ row.independent_proof }}
+          <br><a href="{{ row.brief_url }}">Read public methodology brief &rarr;</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section id="public-record">
   <h3>Public Federal Court Testimony, Reports &amp; Legislative Record</h3>
   {% for item in public_matters %}
-  <article style="margin-bottom: 1rem;">
-    <h4 style="margin-bottom: 0.15rem;">{{ item.caption }}</h4>
-    <p style="margin: 0 0 0.25rem; font-size: 0.92rem; color: #444;">
+  <article class="ew-matter">
+    <h4 style="margin: 0 0 0.15rem;">{{ item.caption }}</h4>
+    <p style="margin: 0 0 0.3rem; font-size: 0.9rem; color: #4a4d52;">
       <strong>{{ item.role }}</strong> · {{ item.forum }}
     </p>
     <p style="margin: 0;">{{ item.summary }}</p>
@@ -33,23 +290,11 @@
 </section>
 
 <section>
-  <h3>Core Empirical &amp; Forensic Subject Areas</h3>
-  <ul>
-    {% for area in practice_areas %}
-    <li style="margin-bottom: 0.55rem;">
-      <strong>{{ area.title }}:</strong> {{ area.detail }}
-      <a href="{{ area.brief_url }}">Read methodology brief &rarr;</a>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-
-<section>
-  <h3>Public Methodology Briefs</h3>
-  <p>Short, independent academic summaries describing how observable device telemetry, auction records, clickstreams, and server logs are measured in peer-reviewed research.</p>
+  <h3>Public 1-Page Methodology Briefs</h3>
+  <p>Plain-English academic notes documenting how observable device telemetry, auction records, clickstreams, and server logs are measured in peer-reviewed research.</p>
   <ul>
     {% for b in briefs %}
-    <li style="margin-bottom: 0.55rem;">
+    <li style="margin-bottom: 0.6rem;">
       <a href="{{ b.path }}"><strong>{{ b.title }}</strong></a>: {{ b.summary }}
     </li>
     {% endfor %}
@@ -60,16 +305,20 @@
   <h3>Independent Research Observatories &amp; Published Record</h3>
   <ul>
     <li><a href="/kidadlens/"><strong>KidAdLens</strong></a>: Isolated university test-phone lab auditing 591 child-accessible iOS and Android apps (from 1,000 sampled apps), 2.38M mobile ad impressions, and 567 verified restricted-ad captures.</li>
-    <li><strong>Deep Frontier</strong>: Programmatic and privacy measurement lakehouse tracking 5.91M+ OpenRTB/SDK transactions across 76,692 scans in 46 countries, including Global Privacy Control (GPC) opt-out compliance audits.</li>
-    <li><a href="/gambling-advertising/"><strong>Gambling Advertising Observatory</strong></a>: Multi-level analysis of $2.06B+ in wagering ad spend across 41 U.S. states paired with passive mobile exposure logs (419 users, 6,002 exposures).</li>
+    <li><strong>Deep Frontier</strong>: Programmatic and privacy measurement lakehouse tracking 5.91M+ OpenRTB/SDK transactions across 76,692 scans in 46 countries, including Global Privacy Control (GPC) opt-out compliance audits (166 of 464 endpoints ignoring opt-outs; 4,094 dark-UX events).</li>
+    <li><a href="/gambling-advertising/"><strong>Gambling Advertising Observatory</strong></a>: Multi-level analysis of $2.06B+ in wagering ad spend across 41 U.S. states paired with passive mobile exposure logs (419 users, 6,002 exposures; 76.7% hitting the heaviest 10% of users).</li>
     <li><a href="/publications/"><strong>Published Scholarship</strong></a>: 56 peer-reviewed works (4,691+ Google Scholar citations, h-index 26), including the open-access monograph <em>The Computational Content Analyst</em> (Routledge, 2024).</li>
   </ul>
 </section>
 
+<div class="ew-scope">
+  <strong>Independent Academic Scope Boundary:</strong> All technical evaluations, measurements, and expert testimony are strictly limited to empirical, computational, statistical, and documentary analysis grounded in reproducible data and peer-reviewed methodology. Dr. Vargo does not offer legal conclusions or opine on legal liability, state of mind, or witness credibility.
+</div>
+
 <section>
-  <h3>Frequently Asked Questions (Qualifications &amp; Vetting)</h3>
+  <h3>Frequently Asked Questions (Qualifications, Data &amp; Vetting)</h3>
   {% for faq in faqs %}
-  <details style="margin-bottom: 0.6rem;" open>
+  <details style="margin-bottom: 0.65rem;" open>
     <summary><strong>{{ faq.q }}</strong></summary>
     <p style="margin-top: 0.35rem;">{{ faq.a }}</p>
   </details>
@@ -77,13 +326,14 @@
 </section>
 
 <section>
-  <h3>Media, Policy &amp; Litigation Inquiries</h3>
+  <h3>Confidential Conflict Checks &amp; Full Rule 26 CV</h3>
   <p>
-    For conflict checks, public methodology questions, or a complete Rule 26 curriculum vitae, contact
+    For conflict checks, rapid feasibility questions on independent data capture, or a complete Rule 26 curriculum vitae, contact
     <a href="mailto:christopher.vargo@colorado.edu">christopher.vargo@colorado.edu</a>.
     Full academic record: <a href="/cv/">Curriculum Vitae (HTML &amp; PDF)</a> ·
     <a href="/publications/">Peer-Reviewed Publications</a> ·
-    <a href="https://orcid.org/0000-0003-1733-2506" target="_blank" rel="noopener noreferrer">ORCID</a>.
+    <a href="https://orcid.org/0000-0003-1733-2506" target="_blank" rel="noopener noreferrer">ORCID</a> ·
+    <a href="https://github.com/chrisjvargo" target="_blank" rel="noopener noreferrer">GitHub</a>.
   </p>
 </section>
 {% endblock %}

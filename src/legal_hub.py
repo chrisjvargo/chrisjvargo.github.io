@@ -306,6 +306,103 @@ PUBLIC_TESTIMONY_AND_MATTERS: list[dict[str, str]] = [
     },
 ]
 
+EMPIRICAL_CAPABILITY_PILLARS: list[dict[str, Any]] = [
+    {
+        "number": "01",
+        "title": "Live Web, Mobile & Wire Surveillance",
+        "tagline": "Independent evidence captured directly from the wire — before or beyond discovery.",
+        "metrics": "5.91M+ OpenRTB/SDK txns · 591 isolated mobile apps · 76,692 scans across 46 countries",
+        "detail": (
+            "Platforms rarely archive transient in-app ads, disappearing dark-pattern prompts, or third-party tracking calls. "
+            "Using isolated university iOS and Android test phones (KidAdLens) alongside automated real-browser wire crawlers "
+            "(Deep Frontier), the lab captures full HTTP/OpenRTB traces, HAR files, decrypted SDK routes, screen frames, "
+            "Global Privacy Control (GPC) opt-out violations (166 of 464 audited endpoints), and timestamped app-ads.txt / "
+            "sellers.json snapshots with cryptographic hashes."
+        ),
+    },
+    {
+        "number": "02",
+        "title": "Private, On-Premise AI & Multimodal Auditing at Scale",
+        "tagline": "Millions of ads, screenshots, videos, and social posts audited with zero third-party cloud exposure.",
+        "metrics": "Dedicated CU Boulder GPU cluster + high-memory local Apple Silicon inference workstations",
+        "detail": (
+            "Sensitive discovery productions and proprietary ad logs do not need to touch external commercial AI APIs. "
+            "Our lab runs open-weights vision-language models (VLMs), deterministic OCR and speech-to-text pipelines, and "
+            "large local reasoning models entirely on private on-premise hardware — benchmarked against human-coded gold "
+            "standards and classwise F1 error audits (per The Computational Content Analyst, Routledge 2024)."
+        ),
+    },
+    {
+        "number": "03",
+        "title": "Longitudinal Public Archives, Clickstreams & Spend Telemetry",
+        "tagline": "Multi-terabyte historical baselines to test market claims and timeline causation.",
+        "metrics": "Multi-year Reddit & GDELT archives · 2.92M passive clickstream events · $2.06B+ tracked ad spend",
+        "detail": (
+            "Even when opposing parties claim historical records no longer exist, independent longitudinal datasets establish "
+            "what consumers actually saw, searched, and discussed. The lab taps locally indexed multi-year Reddit and GDELT "
+            "global news/event archives, passive consumer clickstream panels (587 panelists, 3,360 verified journeys; 419 "
+            "mobile panelists, 6,002 exposures), commercial ad-spend series ($2.06B+ across 41 states), 22 years of state "
+            "search demand, and market-level SEMrush search-traffic benchmarks."
+        ),
+    },
+    {
+        "number": "04",
+        "title": "Traditional Surveys, Econometrics & Event-Level SQL Forensics",
+        "tagline": "Court-tested statistical anchors reconciled directly against raw database tables.",
+        "metrics": "FRE 702 admitted SQL forensics · N=1,219 bilingual & N=1,100 national surveys · 337 controlled auctions",
+        "detail": (
+            "Bleeding-edge surveillance pairs with gold-standard litigation methods: bilingual and national consumer surveys "
+            "(1,219-respondent Colorado survey in APCIA v. Conway; 1,100-respondent national wagering survey), controlled "
+            "auction and randomized holdout experiments (337 auctions / 1,818 bids), two-way fixed-effects econometrics "
+            "(1,640 state-quarters), and raw SQL database forensics admitted under FRE 702 and presented to a federal jury "
+            "in Lamothe v. Decentral Life."
+        ),
+    },
+]
+
+DISCOVERY_PROOF_MATRIX: list[dict[str, str]] = [
+    {
+        "challenge": "Deceptive or Unlawful In-App Mobile Ads & Youth Exposure",
+        "independent_proof": (
+            "Isolated iOS/Android test-phone capture + live SDK network traces + decrypted binary supply-chain mapping "
+            "(app-ads.txt, sellers.json, OpenRTB schain) + cryptographically hashed screen frames."
+        ),
+        "brief_url": "/briefs/mobile-youth-app-telemetry/",
+    },
+    {
+        "challenge": "Hidden Tracking Pixels, Programmatic Fraud & Privacy Opt-Out Violations",
+        "independent_proof": (
+            "Automated real-browser wire crawlers testing active GPC=1 opt-out headers, cookie syncing, reseller hops, "
+            "dark-UX consent flows (4,094 logged events), and dated HAR/packet archives."
+        ),
+        "brief_url": "/briefs/programmatic-ad-auctions-and-pixels/",
+    },
+    {
+        "challenge": "Inflated Platform User Counts (MAUs/DAUs) or Misstated AI Attribution Lift",
+        "independent_proof": (
+            "Event-level SQL dump & session-log reconciliation (testing claimed millions against raw user actions) paired "
+            "with 2.92M-event passive clickstream panels and controlled LLM evidence testing."
+        ),
+        "brief_url": "/briefs/ai-ad-attribution-and-platform-metrics/",
+    },
+    {
+        "challenge": "Consumer Confusion, Deceptive Claims, Heavy-Tail Targeting & Market Damages",
+        "independent_proof": (
+            "Bilingual/national consumer perception surveys + SEMrush market search-lift regressions (N=2,619) + "
+            "longitudinal Reddit/GDELT discourse timelines + 41-state paid ad-spend econometrics ($2.06B+)."
+        ),
+        "brief_url": "/briefs/gambling-ad-concentration-and-help-seeking/",
+    },
+    {
+        "challenge": "Millions of Unreviewed Ad Creatives, Videos, Social Posts or Discovery Logs",
+        "independent_proof": (
+            "Private, air-gapped on-premise GPU & Apple Silicon VLM/OCR/LLM classification validated against human "
+            "gold-standard codebooks — reproducible at scale with zero external cloud upload."
+        ),
+        "brief_url": "/briefs/ai-ad-attribution-and-platform-metrics/",
+    },
+]
+
 PRACTICE_AREAS: list[dict[str, str]] = [
     {
         "title": "Programmatic Advertising, OpenRTB & Tracking-Pixel Telemetry",
@@ -384,6 +481,26 @@ LEGAL_HUB_FAQS: list[dict[str, str]] = [
             "invalid traffic), third-party tracking pixels and privacy opt-outs, children's mobile advertising and COPPA compliance, "
             "AI and LLM advertising attribution claims, platform user-metric verification (MAU/DAU logs), social media content "
             "moderation and brand safety, online gambling advertising effects, and digital marketing valuation."
+        ),
+    },
+    {
+        "q": "Can independent empirical evidence be gathered before or beyond formal discovery?",
+        "a": (
+            "Yes. Many digital advertising, privacy, and platform-claim disputes stall when opposing parties keep no creative "
+            "archives or produce only aggregated dashboards. Through isolated iOS/Android test phones (KidAdLens), automated "
+            "wire and pixel crawlers (Deep Frontier), multi-year local Reddit and GDELT archives, passive clickstream panels, "
+            "commercial ad-spend and search telemetry (SEMrush / Vivvix-grade series), and custom bilingual or national "
+            "consumer surveys, independent empirical evidence can be collected and preserved reproducibly even when discovery "
+            "is incomplete."
+        ),
+    },
+    {
+        "q": "How are large discovery productions or millions of ad creatives audited without third-party AI cloud leakage?",
+        "a": (
+            "All large-scale multimodal classification (vision-language models, deterministic OCR/ASR, and open-weights LLM "
+            "classifiers) runs on private, on-premise university GPU servers and high-memory local Apple Silicon workstations. "
+            "Confidential productions never need to be uploaded to third-party commercial AI APIs, and every automated "
+            "classifier is validated against human-coded gold standards with documented classwise precision, recall, and F1."
         ),
     },
     {
@@ -527,9 +644,33 @@ def build_legal_hub_markdown(site_url: str, build_date: str) -> str:
         "",
         "---",
         "",
-        "## Public Federal Court Testimony, Reports, and Legislative Record",
+        "## Independent Evidence Stack (Pre-Discovery to Trial)",
         "",
     ]
+    for pil in EMPIRICAL_CAPABILITY_PILLARS:
+        lines.extend([
+            f"### {pil['number']}. {pil['title']}",
+            f"- **Scale:** {pil['metrics']}",
+            f"- **Capability:** {pil['detail']}",
+            "",
+        ])
+
+    lines.extend([
+        "---",
+        "",
+        "## What Counsel Needs to Prove vs. Independent Empirical Pipeline",
+        "",
+    ])
+    for row in DISCOVERY_PROOF_MATRIX:
+        lines.append(f"- **{row['challenge']}:** {row['independent_proof']} ([Brief]({base}{row['brief_url']}))")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## Public Federal Court Testimony, Reports, and Legislative Record",
+        "",
+    ])
     for m in PUBLIC_TESTIMONY_AND_MATTERS:
         lines.extend([
             f"### {m['caption']}",
