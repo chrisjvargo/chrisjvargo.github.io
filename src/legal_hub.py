@@ -309,95 +309,96 @@ PUBLIC_TESTIMONY_AND_MATTERS: list[dict[str, str]] = [
 EMPIRICAL_CAPABILITY_PILLARS: list[dict[str, Any]] = [
     {
         "number": "01",
-        "title": "Live Web, Mobile & Wire Surveillance",
-        "tagline": "Independent evidence captured directly from the wire — before or beyond discovery.",
-        "metrics": "5.91M+ OpenRTB/SDK txns · 591 isolated mobile apps · 76,692 scans across 46 countries",
+        "title": "Tracking Pixels, CIPA / VPPA & Dark Patterns Audits",
+        "tagline": "Independent browser and mobile wire capture showing what actually fires — even after 'Reject All.'",
+        "metrics": "5.91M+ ad & pixel wire calls · 166/464 endpoints fired past opt-outs · 4,094 dark-pattern events",
         "detail": (
-            "Platforms rarely archive transient in-app ads, disappearing dark-pattern prompts, or third-party tracking calls. "
-            "Using isolated university iOS and Android test phones (KidAdLens) alongside automated real-browser wire crawlers "
-            "(Deep Frontier), the lab captures full HTTP/OpenRTB traces, HAR files, decrypted SDK routes, screen frames, "
-            "Global Privacy Control (GPC) opt-out violations (166 of 464 audited endpoints), and timestamped app-ads.txt / "
-            "sellers.json snapshots with cryptographic hashes."
+            "In Meta Pixel, CIPA wiretapping, VPPA video-privacy, and cookie-consent litigation, summary dashboards never "
+            "show what transmitted on the wire. Using automated real-browser crawlers (Deep Frontier) and isolated iOS and "
+            "Android test phones (KidAdLens), our CU Boulder lab captures live HTTP requests, HAR archives, consent-banner "
+            "timing, decrypted mobile SDK traffic, and Global Privacy Control (GPC) opt-out violations across 76,692 scans "
+            "in 46 countries — verifiable even before formal discovery."
         ),
     },
     {
         "number": "02",
-        "title": "Private, On-Premise AI & Multimodal Auditing at Scale",
-        "tagline": "Millions of ads, screenshots, videos, and social posts audited with zero third-party cloud exposure.",
-        "metrics": "Dedicated CU Boulder GPU cluster + high-memory local Apple Silicon inference workstations",
+        "title": "Ad Fraud, Click Fraud, Bot Traffic & Fake User Audits",
+        "tagline": "Event-level SQL database forensics and passive clickstreams testing inflated metrics and AI washing.",
+        "metrics": "FRE 702 admitted SQL forensics · 2.92M passive clickstream events · 3,360 verified journeys",
         "detail": (
-            "Sensitive discovery productions and proprietary ad logs do not need to touch external commercial AI APIs. "
-            "Our lab runs open-weights vision-language models (VLMs), deterministic OCR and speech-to-text pipelines, and "
-            "large local reasoning models entirely on private on-premise hardware — benchmarked against human-coded gold "
-            "standards and classwise F1 error audits (per The Computational Content Analyst, Routledge 2024)."
+            "Platform dashboards frequently blur bot traffic, invalid clicks, synthetic accounts, and overstated AI "
+            "attribution lift. We reconcile headline Monthly Active Users (MAUs), reach, and campaign lift directly against "
+            "raw timestamped SQL tables and external passive behavioral logs — including core SQL database forensics "
+            "admitted under Federal Rule of Evidence 702 (Daubert) and presented to a federal jury in Lamothe v. Decentral "
+            "Life (testing 4.3M–5.7M reported MAUs against 8,056 logged actions)."
         ),
     },
     {
         "number": "03",
-        "title": "Longitudinal Public Archives, Clickstreams & Spend Telemetry",
-        "tagline": "Multi-terabyte historical baselines to test market claims and timeline causation.",
-        "metrics": "Multi-year Reddit & GDELT archives · 2.92M passive clickstream events · $2.06B+ tracked ad spend",
+        "title": "False Advertising, Lanham Act Surveys & Market Damages",
+        "tagline": "Daubert-compliant consumer surveys paired with multi-year public archives and ad-spend econometrics.",
+        "metrics": "N=1,219 bilingual & N=1,100 national surveys · SEMrush lift (N=2,619) · $2.06B+ tracked ad spend",
         "detail": (
-            "Even when opposing parties claim historical records no longer exist, independent longitudinal datasets establish "
-            "what consumers actually saw, searched, and discussed. The lab taps locally indexed multi-year Reddit and GDELT "
-            "global news/event archives, passive consumer clickstream panels (587 panelists, 3,360 verified journeys; 419 "
-            "mobile panelists, 6,002 exposures), commercial ad-spend series ($2.06B+ across 41 states), 22 years of state "
-            "search demand, and market-level SEMrush search-traffic benchmarks."
+            "Proving implied falsity, likelihood of confusion, consumer deception, or market injury combines gold-standard "
+            "survey research with hard behavioral records. Our lab designs and rebuts consumer perception surveys (including "
+            "a 1,219-respondent bilingual survey in APCIA v. Conway), quantifies search-traffic brand lift (SEMrush across "
+            "10 markets in Fernández), and taps locally indexed multi-year Reddit and GDELT archives alongside 22 years of "
+            "state search demand and 41-state paid ad-spend panels."
         ),
     },
     {
         "number": "04",
-        "title": "Traditional Surveys, Econometrics & Event-Level SQL Forensics",
-        "tagline": "Court-tested statistical anchors reconciled directly against raw database tables.",
-        "metrics": "FRE 702 admitted SQL forensics · N=1,219 bilingual & N=1,100 national surveys · 337 controlled auctions",
+        "title": "Social Media Addiction, COPPA & Private On-Premise AI Scale",
+        "tagline": "Audit millions of ads, screenshots, videos, and social posts locally — zero third-party cloud upload.",
+        "metrics": "591 isolated mobile apps · 2.38M mobile ads · Private CU Boulder GPUs & local Apple Silicon AI",
         "detail": (
-            "Bleeding-edge surveillance pairs with gold-standard litigation methods: bilingual and national consumer surveys "
-            "(1,219-respondent Colorado survey in APCIA v. Conway; 1,100-respondent national wagering survey), controlled "
-            "auction and randomized holdout experiments (337 auctions / 1,818 bids), two-way fixed-effects econometrics "
-            "(1,640 state-quarters), and raw SQL database forensics admitted under FRE 702 and presented to a federal jury "
-            "in Lamothe v. Decentral Life."
+            "Manual review cannot inspect millions of disappearing social posts, mobile game ads, fake reviews, or discovery "
+            "documents, and confidential productions should never be uploaded to commercial AI clouds. Our lab runs "
+            "open-weights vision-language models (VLMs), deterministic OCR/ASR, and audited LLM classifiers strictly on "
+            "private on-premise university GPUs and high-memory local workstations — validated against human gold-standard "
+            "codebooks with transparent precision, recall, and classwise F1 (The Computational Content Analyst, Routledge 2024)."
         ),
     },
 ]
 
 DISCOVERY_PROOF_MATRIX: list[dict[str, str]] = [
     {
-        "challenge": "Deceptive or Unlawful In-App Mobile Ads & Youth Exposure",
+        "challenge": "False Advertising, Lanham Act Claims & Consumer Confusion (Implied Falsity)",
         "independent_proof": (
-            "Isolated iOS/Android test-phone capture + live SDK network traces + decrypted binary supply-chain mapping "
-            "(app-ads.txt, sellers.json, OpenRTB schain) + cryptographically hashed screen frames."
-        ),
-        "brief_url": "/briefs/mobile-youth-app-telemetry/",
-    },
-    {
-        "challenge": "Hidden Tracking Pixels, Programmatic Fraud & Privacy Opt-Out Violations",
-        "independent_proof": (
-            "Automated real-browser wire crawlers testing active GPC=1 opt-out headers, cookie syncing, reseller hops, "
-            "dark-UX consent flows (4,094 logged events), and dated HAR/packet archives."
+            "Daubert-compliant consumer perception and likelihood-of-confusion surveys + survey rebuttals + SEMrush "
+            "search-traffic valuation (N=2,619) + multi-year local Reddit and GDELT public-perception timelines."
         ),
         "brief_url": "/briefs/programmatic-ad-auctions-and-pixels/",
     },
     {
-        "challenge": "Inflated Platform User Counts (MAUs/DAUs) or Misstated AI Attribution Lift",
+        "challenge": "Meta Pixel, CIPA Wiretapping, VPPA & Dark-Pattern Cookie Consent",
         "independent_proof": (
-            "Event-level SQL dump & session-log reconciliation (testing claimed millions against raw user actions) paired "
-            "with 2.92M-event passive clickstream panels and controlled LLM evidence testing."
+            "Automated real-browser forensic tag audits testing whether tracking pixels fire before consent or ignore "
+            "'Reject All' and GPC opt-outs (166 of 464 endpoints audited; 4,094 dark-pattern events) with dated HAR logs."
+        ),
+        "brief_url": "/briefs/programmatic-ad-auctions-and-pixels/",
+    },
+    {
+        "challenge": "Ad Fraud, Click Fraud, Bot Traffic, AI Washing & Inflated User Metrics (MAUs)",
+        "independent_proof": (
+            "Raw SQL database and server-log forensics (FRE 702 admitted at federal jury trial) + 2.92M-event passive "
+            "clickstream panels testing AI attribution claims + programmatic supply-chain (ads.txt / sellers.json) audits."
         ),
         "brief_url": "/briefs/ai-ad-attribution-and-platform-metrics/",
     },
     {
-        "challenge": "Consumer Confusion, Deceptive Claims, Heavy-Tail Targeting & Market Damages",
+        "challenge": "Social Media Addiction, Children's Privacy (COPPA) & Gambling Ad Targeting",
         "independent_proof": (
-            "Bilingual/national consumer perception surveys + SEMrush market search-lift regressions (N=2,619) + "
-            "longitudinal Reddit/GDELT discourse timelines + 41-state paid ad-spend econometrics ($2.06B+)."
+            "Isolated university iOS/Android test phones capturing disappearing in-app ads (591 apps, 2.38M impressions, "
+            "567 verified captures) + passive mobile exposure panels proving heavy-tail targeting (76.7% on top 10% of users)."
         ),
-        "brief_url": "/briefs/gambling-ad-concentration-and-help-seeking/",
+        "brief_url": "/briefs/mobile-youth-app-telemetry/",
     },
     {
-        "challenge": "Millions of Unreviewed Ad Creatives, Videos, Social Posts or Discovery Logs",
+        "challenge": "Auditing Millions of Ads, Fake Reviews, Videos or Discovery Files Securely",
         "independent_proof": (
-            "Private, air-gapped on-premise GPU & Apple Silicon VLM/OCR/LLM classification validated against human "
-            "gold-standard codebooks — reproducible at scale with zero external cloud upload."
+            "Private on-premise GPU and local Apple Silicon VLM/OCR/LLM pipelines validated against human-coded gold "
+            "standards — transparent under FRE 702 with zero third-party AI cloud upload."
         ),
         "brief_url": "/briefs/ai-ad-attribution-and-platform-metrics/",
     },
@@ -484,18 +485,28 @@ LEGAL_HUB_FAQS: list[dict[str, str]] = [
         ),
     },
     {
-        "q": "Can independent empirical evidence be gathered before or beyond formal discovery?",
+        "q": "How do you prove a Meta Pixel, tracking pixel, or dark pattern fired before user consent in CIPA or VPPA cases?",
         "a": (
-            "Yes. Many digital advertising, privacy, and platform-claim disputes stall when opposing parties keep no creative "
-            "archives or produce only aggregated dashboards. Through isolated iOS/Android test phones (KidAdLens), automated "
-            "wire and pixel crawlers (Deep Frontier), multi-year local Reddit and GDELT archives, passive clickstream panels, "
-            "commercial ad-spend and search telemetry (SEMrush / Vivvix-grade series), and custom bilingual or national "
-            "consumer surveys, independent empirical evidence can be collected and preserved reproducibly even when discovery "
-            "is incomplete."
+            "Automated real-browser forensic tag audits load target web properties under controlled clean profiles, test "
+            "'Reject All' cookie banners and active Global Privacy Control (GPC) opt-out headers, and record full HTTP "
+            "Archive (HAR) traces showing exactly what event parameters and identifiers transmitted before or despite user "
+            "opt-outs. In CU Boulder's Deep Frontier telemetry across 76,692 scans, 166 of 464 audited endpoints continued "
+            "transmitting tracking signals past active opt-outs alongside 4,094 logged dark-pattern interface events."
         ),
     },
     {
-        "q": "How are large discovery productions or millions of ad creatives audited without third-party AI cloud leakage?",
+        "q": "How do you prove false advertising, click fraud, bot traffic, or inflated user metrics (MAUs) when discovery is limited?",
+        "a": (
+            "Independent proof pairs traditional Daubert-compliant consumer perception and likelihood-of-confusion surveys "
+            "(for Lanham Act implied falsity and deception) with hard technical records: raw SQL database and server-log "
+            "forensics (admitted under FRE 702 at federal jury trial in Lamothe v. Decentral Life), 2.92M passive "
+            "clickstream events measuring AI attribution and 'AI washing' claims, isolated iOS/Android test phones for "
+            "social media addiction and COPPA ad capture, locally indexed multi-year Reddit and GDELT archives, and "
+            "commercial ad-spend and SEMrush search valuation."
+        ),
+    },
+    {
+        "q": "How are millions of ad creatives, fake reviews, or discovery documents audited without third-party AI cloud leakage?",
         "a": (
             "All large-scale multimodal classification (vision-language models, deterministic OCR/ASR, and open-weights LLM "
             "classifiers) runs on private, on-premise university GPU servers and high-memory local Apple Silicon workstations. "
@@ -571,14 +582,16 @@ def build_legal_hub_jsonld(site_url: str, build_iso: str) -> str:
                 "https://www.colorado.edu/program/data-science/chris-vargo",
             ],
             "knowsAbout": [
-                "Programmatic advertising auctions and OpenRTB supply chains",
-                "Mobile app ad SDK telemetry and COPPA youth privacy auditing",
-                "AI and LLM advertising attribution and consumer funnel measurement",
-                "Platform Monthly Active User (MAU) and SQL database forensics",
-                "Third-party web tracking pixels and Global Privacy Control telemetry",
-                "Online gambling advertising concentration and media effects",
-                "Social media content moderation and brand-safety algorithms",
-                "Digital marketing valuation and consumer search analytics",
+                "False advertising and Lanham Act consumer perception surveys",
+                "Digital marketing expert witness and social media expert witness testimony",
+                "Digital forensics for Meta Pixel, CIPA wiretapping, VPPA, and tracking pixel litigation",
+                "Ad fraud, click fraud, bot traffic, and invalid traffic (IVT) auditing",
+                "Dark patterns and cookie consent compliance telemetry",
+                "Social media addiction, COPPA, and children's mobile app advertising forensics",
+                "AI false advertising, AI washing, and automated attribution auditing",
+                "Platform Monthly Active User (MAU) SQL database forensics under Rule 702 (Daubert)",
+                "Online gambling and sports betting advertising concentration",
+                "Likelihood of confusion surveys, survey rebuttals, and digital brand valuation",
             ],
         },
         {

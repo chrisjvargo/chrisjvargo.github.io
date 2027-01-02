@@ -1860,9 +1860,9 @@ def build_site(
         **common_ctx,
         canonical_url=abs_url(site_url, LEGAL_HUB_PATH),
         page_description=(
-            "Public federal testimony, Rule 702 methodology, independent empirical observatories "
-            "(KidAdLens, Deep Frontier, Gambling Advertising Observatory), and academic credentials "
-            "for Dr. Christopher J. Vargo, University of Colorado Boulder."
+            "Digital marketing, false advertising, social media, and digital forensics expert witness at CU Boulder: "
+            "Lanham Act consumer surveys, Meta Pixel / CIPA / VPPA tracking audits, click fraud & bot traffic, "
+            "AI false advertising, dark patterns, social media addiction, and FRE-702-admitted SQL forensics."
         ),
         legal_hub_jsonld=build_legal_hub_jsonld(site_url, build_iso),
         capability_pillars=EMPIRICAL_CAPABILITY_PILLARS,
@@ -1871,10 +1871,10 @@ def build_site(
         practice_areas=PRACTICE_AREAS,
         briefs=METHODOLOGY_BRIEFS,
         faqs=LEGAL_HUB_FAQS,
-        social_title="Empirical Marketing & Ad-Tech Forensics | Chris J. Vargo, Ph.D.",
+        social_title="Digital Marketing, False Advertising & Digital Forensics Expert Witness | Chris J. Vargo, Ph.D.",
         social_description=(
-            "Independent empirical proof for marketing fraud, ad-tech telemetry, privacy opt-outs, and platform-metric "
-            "disputes — from bilingual surveys to live wire surveillance and private on-premise AI auditing."
+            "False advertising & Lanham Act surveys, Meta Pixel / CIPA / VPPA forensic tag audits, click fraud & bot "
+            "traffic, AI washing, dark patterns, and FRE-702-admitted SQL log forensics at CU Boulder."
         ),
         social_image=abs_url(site_url, DEFAULT_OG_IMAGE),
         social_url=abs_url(site_url, LEGAL_HUB_PATH),
